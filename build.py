@@ -4294,6 +4294,27 @@ SHOP_CSS = (
     '.buy{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:8px;font-weight:800;font-size:1rem;border:1px solid #f7931a;background:#f7931a;color:#0d1117;cursor:pointer;width:100%}'
     '.buy[disabled]{opacity:.55;cursor:not-allowed}a.buy,a.buy:visited{text-decoration:none;color:#0d1117;box-sizing:border-box}.fine{font-size:.8rem;color:#8b949e;margin-top:10px}.err{color:#ff7b72;font-size:.88rem;margin-top:8px;min-height:1.2em}'
     '.shop-main{max-width:960px}'
+    # 3D viewer (shop/view3d.js): .media holds the static image until the viewer mounts; touch-action keeps vertical scroll.
+    '.item .media{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#d9d9d9;align-self:start}'
+    '.item .media.dark{background:radial-gradient(ellipse at 50% 45%,#1c232d,#0d1117 75%)}'
+    '.item .media>img.static{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;background:transparent}'
+    '.item .media.is3d>img.static{visibility:hidden}'
+    '@media (max-width:760px){.item .media.is3d{aspect-ratio:1/1}}'
+    '.v3d{position:absolute;inset:0;perspective:1100px;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}'
+    '.v3d.drag{cursor:grabbing}.v3d:focus-visible{outline:2px solid #58a6ff;outline-offset:-2px}'
+    '.v3d-scene{position:absolute;left:50%;top:47%;height:84%;aspect-ratio:var(--r);transform:translate(-50%,-50%);transform-style:preserve-3d;will-change:transform}'
+    '.item .v3d img,.item .v3d .v3d-face,.item .v3d .v3d-slice{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:0;background:transparent;pointer-events:none;-webkit-user-drag:none}'
+    '.item .v3d .v3d-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}'
+    '.item .v3d .v3d-face img{backface-visibility:hidden;-webkit-backface-visibility:hidden}'
+    '.item .v3d .v3d-slice-card{background:#17171b;border-radius:4.6%/3.3%}'
+    '.item .v3d .v3d-card{border-radius:4.6%/3.3%;overflow:hidden}'
+    '.v3d-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.34) 50%,transparent 70%);background-size:320% 100%;mix-blend-mode:soft-light;opacity:.15}'
+    '.v3d-shadow{position:absolute;left:50%;bottom:5%;width:58%;height:5%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.38),rgba(0,0,0,0) 70%);pointer-events:none}'
+    '.media.dark .v3d-shadow{background:radial-gradient(ellipse at center,rgba(0,0,0,.7),rgba(0,0,0,0) 70%)}'
+    '.v3d-ui{position:absolute;inset:0;pointer-events:none}'
+    '.v3d-hint{position:absolute;left:10px;top:10px;margin:0;font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(13,17,23,.75);color:#e6edf3;transition:opacity .5s}'
+    '.v3d-flip{position:absolute;right:10px;bottom:10px;pointer-events:auto;min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #f7931a;background:rgba(13,17,23,.88);color:#f7931a;font:700 .88rem inherit;font-family:inherit;cursor:pointer}'
+    '.v3d-flip:hover{background:#f7931a;color:#0d1117}.v3d-flip:focus-visible{outline:2px solid #58a6ff;outline-offset:2px}'
 )
 
 
@@ -4314,7 +4335,7 @@ def shop_page(data):
         'Payments are handled by Stripe. Your shipping address goes to our print partner to make and ship your order.</p>\n'
         '  </main>\n'
         f'  {footer(data)}\n'
-        '  <script src="/shop/shop.js?v=3"></script>\n'
+        '  <script src="/shop/shop.js?v=4"></script>\n'
     )
     return h + body + TAIL
 

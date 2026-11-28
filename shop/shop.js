@@ -18,7 +18,7 @@
     var details = (p.details || []).map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("");
     var ships = p.ship_countries && p.ship_countries.length === 1 && p.ship_countries[0] === "US" ? "Ships within the US." : "Ships to " + esc((p.ship_countries || []).join(", ")) + ".";
     return '<article class="item" data-id="' + esc(p.id) + '">' +
-      '<div><img src="' + esc(p.mockup) + '" alt="' + esc(p.short_name) + ', front and back" width="1024" height="768" loading="lazy"></div>' +
+      '<div class="media" data-3d="tee"><img class="static" src="' + esc(p.mockup) + '" alt="' + esc(p.short_name) + ', front and back" width="1024" height="768" loading="lazy"></div>' +
       '<div><h2>' + esc(p.name) + '</h2>' +
       '<div class="price">' + money(p.price_cents) + ' <small>shipped</small></div>' +
       '<p class="desc">' + esc(p.description) + '</p>' +
@@ -48,7 +48,7 @@
   // Printed card is not a Stripe/Printful shop item: the walker orders from the card on their passport.
   function printListing() {
     return '<article class="item" data-id="printed-card">' +
-      '<div><img src="/shop/img/printed-card.jpg" alt="Proof of Walk card back, Common, card 01 of 21" width="1152" height="864" loading="lazy"></div>' +
+      '<div class="media dark" data-3d="card"><img class="static" src="/shop/img/printed-card.jpg" alt="Proof of Walk card back, Common, card 01 of 21" width="1152" height="864" loading="lazy"></div>' +
       '<div><h2>Physical printed card</h2>' +
       '<div class="price">$21 <small>shipped</small></div>' +
       '<p class="desc">Order a printed copy of a card you already earned on a Proof of Walk. You choose the card from your passport.</p>' +
@@ -62,10 +62,36 @@
       '<p class="fine">Open your Proof of Walk passport to see the cards you’ve earned and order a print from the card. Shipping is included in the $21 price.</p></div></article>';
   }
 
+  // 3D view (drag or swipe to rotate): loaded only when a picture is near the screen, and only where it can work.
+  // Static images stay for reduced-motion, old browsers and any load failure.
+  function load3d(cb) {
+    if (window.ShopView3D) return cb();
+    if (load3d.q) { load3d.q.push(cb); return; }
+    load3d.q = [cb];
+    var s = document.createElement("script"); s.src = "/shop/view3d.js?v=1";
+    s.onload = function () { load3d.q.forEach(function (f) { f(); }); };
+    document.head.appendChild(s);
+  }
+  function lazy3d() {
+    var hosts = [].slice.call(document.querySelectorAll(".media[data-3d]"));
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var ok = window.IntersectionObserver && window.PointerEvent && window.CSS && CSS.supports && CSS.supports("transform-style", "preserve-3d");
+    if (!hosts.length || reduced || !ok) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        load3d(function () { window.ShopView3D.mount(e.target); });
+      });
+    }, { rootMargin: "300px" });
+    hosts.forEach(function (h) { io.observe(h); });
+  }
+
   function show(list) {
     var empty = !list.length ? '<p class="sub">The tee isn’t listed right now. You can still order a printed card from your passport.</p>' : '';
     $("items").innerHTML = empty + list.map(card).join("") + printListing();
     list.forEach(function (p) { wire(document.querySelector('.item[data-id="' + p.id + '"]'), p); });
+    lazy3d();
   }
 
   fetch(API + "/api/shop/products").then(function (r) { return r.json(); }).then(function (j) {
