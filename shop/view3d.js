@@ -1,10 +1,10 @@
-// Shop 3D viewer (CSS 3D transforms, no libraries). Loaded lazily by /shop/shop.js when a .media[data-3d] box nears the viewport.
-// Drag or swipe sideways to rotate (touch-action: pan-y keeps vertical page scrolling), flick for momentum, tap or press Flip
-// to turn it over. It always comes to rest face-on. If anything fails to load, the static image stays.
+// Shop 3D viewer for the printed card only (CSS 3D transforms, no libraries). The Genesis Block tee stays a static mockup.
+// Loaded lazily by /shop/shop.js when the card listing nears the viewport. Drag or swipe sideways to rotate
+// (touch-action: pan-y keeps vertical page scrolling), flick for momentum, tap or press Flip to turn it over.
+// It always comes to rest face-on. If anything fails to load, the static image stays.
 (function () {
   var BASE = "/shop/img/3d/";
   var CFG = {
-    tee: { faces: ["tee-front.webp", "tee-back.webp"], edge: "tee-edge.webp", ratio: 640 / 656, depth: 6, step: 1.5, label: "Genesis Block tee", names: ["front", "back"] },
     card: { faces: ["card-front.webp", "card-back.webp"], edge: null, ratio: 480 / 672, depth: 1.5, step: 0.75, label: "printed card", names: ["front", "back"] }
   };
   var DEG_PER_PX = 0.6;
@@ -13,7 +13,7 @@
 
   function mount(host) {
     var kind = host.getAttribute("data-3d"), c = CFG[kind];
-    if (!c || host.querySelector(".v3d")) return;
+    if (kind !== "card" || !c || host.querySelector(".v3d")) return;
     var imgs = c.faces.map(function (f) { var i = new Image(); i.decoding = "async"; i.src = BASE + f; return i; });
     var pending = imgs.length + (c.edge ? 1 : 0), failed = false, edgeImg = null;
     function done() { if (--pending === 0 && !failed) build(); }

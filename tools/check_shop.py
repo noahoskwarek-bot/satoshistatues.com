@@ -49,11 +49,16 @@ check(not any(re.search(r'satoshi-[a-z]|statue|photo', i) for i in imgs), 'no st
 v3 = (ROOT / 'shop/view3d.js').read_text()
 m = BAD.search(' '.join(re.findall(r'"[^"\n]*"', strip_js(v3)))); check(not m, 'view3d.js strings: no restricted wording' + (f' (found "{m.group(0)}")' if m else ''))
 a3 = sorted((ROOT / 'shop/img/3d').glob('*'))
-check({f.name for f in a3} >= {'tee-front.webp', 'tee-back.webp', 'tee-edge.webp', 'card-front.webp', 'card-back.webp'}, '3D textures present: ' + ', '.join(f.name for f in a3))
-check(not any(re.search(r'satoshi-[a-z]|statue|photo', f.name) for f in a3), 'no statue/photo names in 3D assets')
+check({f.name for f in a3} == {'card-front.webp', 'card-back.webp'}, '3D textures are the printed card only: ' + ', '.join(f.name for f in a3))
+check(not any(re.search(r'satoshi-[a-z]|statue|photo|^tee-', f.name) for f in a3), 'no statue/photo or tee names in 3D assets')
 tot = sum(f.stat().st_size for f in a3) + (ROOT / 'shop/view3d.js').stat().st_size
-check(tot < 260_000, f'3D payload (textures + script) is light: {tot/1000:.0f} KB')
+check(tot < 200_000, f'card 3D payload (textures + script) is light: {tot/1000:.0f} KB')
 check('prefers-reduced-motion' in js and 'IntersectionObserver' in js and 'view3d.js' in js, 'shop.js lazy-loads the 3D viewer and skips it for reduced motion')
+# Tee stays as it was on live 58150c8: static mockup, no 3D wrapper, no tee textures.
+live_tee = '''\'<div><img src="\' + esc(p.mockup) + \'" alt="\' + esc(p.short_name) + \', front and back" width="1024" height="768" loading="lazy"></div>\''''
+check(live_tee in js, 'tee uses the live static mockup markup (no 3D wrapper)')
+check('data-3d="tee"' not in js and 'tee-front' not in js and 'tee-back' not in v3 and 'tee-edge' not in v3, 'no tee 3D hooks or textures')
+check("data-3d=\"card\"" in js and 'kind !== "card"' in v3, '3D viewer mounts only on the printed card')
 check('/shop/img/printed-card.jpg' in js, 'shop.js references the printed-card listing image')
 check('/proof-of-walk/#your-cards' in js, 'printed-card button links to the passport cards section')
 check('Physical printed card' in js, 'listing title is Physical printed card')

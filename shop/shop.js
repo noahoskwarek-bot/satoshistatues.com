@@ -18,7 +18,7 @@
     var details = (p.details || []).map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("");
     var ships = p.ship_countries && p.ship_countries.length === 1 && p.ship_countries[0] === "US" ? "Ships within the US." : "Ships to " + esc((p.ship_countries || []).join(", ")) + ".";
     return '<article class="item" data-id="' + esc(p.id) + '">' +
-      '<div class="media" data-3d="tee"><img class="static" src="' + esc(p.mockup) + '" alt="' + esc(p.short_name) + ', front and back" width="1024" height="768" loading="lazy"></div>' +
+      '<div><img src="' + esc(p.mockup) + '" alt="' + esc(p.short_name) + ', front and back" width="1024" height="768" loading="lazy"></div>' +
       '<div><h2>' + esc(p.name) + '</h2>' +
       '<div class="price">' + money(p.price_cents) + ' <small>shipped</small></div>' +
       '<p class="desc">' + esc(p.description) + '</p>' +
@@ -68,12 +68,12 @@
     if (window.ShopView3D) return cb();
     if (load3d.q) { load3d.q.push(cb); return; }
     load3d.q = [cb];
-    var s = document.createElement("script"); s.src = "/shop/view3d.js?v=1";
+    var s = document.createElement("script"); s.src = "/shop/view3d.js?v=2";
     s.onload = function () { load3d.q.forEach(function (f) { f(); }); };
     document.head.appendChild(s);
   }
   function lazy3d() {
-    var hosts = [].slice.call(document.querySelectorAll(".media[data-3d]"));
+    var hosts = [].slice.call(document.querySelectorAll('.media[data-3d="card"]'));
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var ok = window.IntersectionObserver && window.PointerEvent && window.CSS && CSS.supports && CSS.supports("transform-style", "preserve-3d");
     if (!hosts.length || reduced || !ok) return;
