@@ -30,7 +30,7 @@ def print_copy(root):
     js = open(os.path.join(root, 'pow-card.js'), encoding='utf-8').read()
     m = re.search(r"'<section class=\"pc-print\".*?</section>'", js, re.S)
     assert m, 'print panel not found in pow-card.js'
-    out.append(('pow-card.js (foil print panel)', m.group(0)))
+    out.append(('pow-card.js (print panel)', m.group(0)))
     data = open(os.path.join(root, 'proof-of-walk', 'card-data.js'), encoding='utf-8').read()
     out += [('card-data.js ' + k, v) for k, v in re.findall(r'"(print_\w*)":"((?:[^"\\]|\\.)*)"', data)]
     page = open(os.path.join(root, 'proof-of-walk', 'cards', 'index.html'), encoding='utf-8').read()

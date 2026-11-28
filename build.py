@@ -2735,8 +2735,8 @@ def pow_card_thumb(slug, n):
 
 def pow_cards_odds_html():
     assert sum(POW_CARD_UNITS[POW_CARD_TIERS[n]] for n in range(1, 22)) == 121
-    desc = {'Common': 'Brushed-metal foil frame, a different color on every card.',
-            'Uncommon': 'Two-tone foil with a soft streak of light across the art.',
+    desc = {'Common': 'Brushed-metal frame, a different color on every card.',
+            'Uncommon': 'Two-tone metallic frame with a soft streak of light across the art.',
             'Rare': 'Prism foil frame and holographic bands over the art.',
             'Ultra rare': 'Full rainbow foil with ripples and sparkles.',
             'Legendary': 'Double rainbow frame, full holographic shine, sparkles.'}
@@ -2804,13 +2804,15 @@ POW_RANKS = {  # rank key -> (share slug, label, badge text, emoji)
 CARD_CREDIT = ('Quotes attributed as shown. Headline from The Times, 3 Jan 2009, as embedded in Bitcoin’s genesis block. '
                'Not affiliated with or endorsed by The Times, any statue artist, owner or city.')   # approved D1
 CARD_NOT_AFFILIATED = 'Not affiliated with or endorsed by The Times, any statue artist, owner or city.'
-# Print ordering is open for the foil-print preview (strict 1-of-1 commemorative foil, $21 shipped).
+# Print ordering is open (strict 1-of-1 commemorative print, $21 shipped). Finish by card number (Noah 2026-11-28):
+# holographic foil for cards 17-21 (Rare, Ultra rare, Legendary), standard card stock without foil for cards 1-16.
 # Print copy never uses draw, luck/lucky, chance, odds or giveaway wording (Noah 2026-10-31 2:26 PM ET);
 # tools/check_card_words.py checks this constant and the print panel.
 CARD_PRINT_ORDERING_OPEN = True
 CARD_PRINT_NOTE = ('Ordering a printed card is optional and doesn’t change your rank or your card. '
                    'It’s a commemorative keepsake of the card you already earned, $21 shipped worldwide. '
-                   'One physical foil print per earned card.')
+                   'Cards 17–21 (Rare, Ultra rare and Legendary) print on holographic foil; cards 1–16 print on standard card stock without foil. '
+                   'One physical print per earned card.')
 # Exact line from Noah/Grant (2026-10-31 4:50 PM ET), shown under the tier % column on /proof-of-walk/cards/.
 CARD_RARITY_NOTE = "Rarity shows how often a design is drawn. It isn't a measure of value, and cards can't be bought, sold or traded here."
 CARD_OG_VER = 'v1'   # bump when the share images change, so X/Facebook/LinkedIn re-scrape
@@ -2996,7 +2998,7 @@ def pow_cards_tiers_html():
     # Tier table: % and "N in 121 cards" (spec §5.6); no odds/chance wording.
     assert sum(POW_CARD_UNITS[POW_CARD_TIERS[n]] for n in range(1, 22)) == 121
     desc = {'Common': 'Brushed-metal frame, a different color on every card.',
-            'Uncommon': 'Two-tone foil frame with a soft streak of light across the art.',
+            'Uncommon': 'Two-tone metallic frame with a soft streak of light across the art.',
             'Rare': 'Prism frame with holographic bands over the art.',
             'Ultra rare': 'Full rainbow frame with ripples, stronger shine and sparkles.',
             'Legendary': 'Double rainbow frame, gold inner frame, full holographic shine, sparkles, and the quote set like raw block data.'}
@@ -3095,7 +3097,7 @@ def pow_cards_page(data):
     <h2>Show yours off</h2>
     <p class="note">After you check in, tap <strong>Share</strong> under your card to post it, or save the image. You can also open your passport later, tap the card and share it there. The link goes to a page for the exact card you collected — the statue, the rank at that check-in, the card number and rarity. Cards that don’t yet have a verify code still use the statue-and-rank page, for example
       {', '.join(f'<a href="/proof-of-walk/share/genesis-block/{s["page"]}/">Genesis Block at {e(s["city"])}</a>' for s in ex)}.</p>
-    <p class="note">From your card on the <a href="/proof-of-walk/">Proof of Walk</a> page you can order one commemorative holographic foil print of a card you already earned, $21 shipped worldwide. One physical foil print per earned card.</p>
+    <p class="note">From your card on the <a href="/proof-of-walk/">Proof of Walk</a> page you can order one commemorative print of a card you already earned, $21 shipped worldwide. Cards 17–21 (Rare, Ultra rare and Legendary) print on holographic foil; cards 1–16 (Common and Uncommon) print on standard card stock without foil. One physical print per earned card.</p>
     <div class="actions"><a class="btn primary" href="/proof-of-walk/">👣 Proof of Walk</a><a class="btn" href="/leaderboard/">🏆 Leaderboard</a><a class="btn" href="/">🗺️ Find a statue</a></div>
     <p class="credit">{e(CARD_CREDIT)} Card art is original illustration; the hooded walker is a generic figure, not any statue or person.</p>
     {footer(data)}

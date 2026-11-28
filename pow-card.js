@@ -441,13 +441,18 @@
         try { sessionStorage.removeItem(STAMP_KEY); } catch (e) {}
       }).catch(function () { btn.disabled = false; btn.innerHTML = label; msg('Couldn’t reach the server. Please try again.'); try { sessionStorage.removeItem(STAMP_KEY); } catch (e) {} });
   }
+  // Print finish by card number (Noah 2026-11-28): holographic foil for cards 17-21 (Rare, Ultra rare, Legendary);
+  // cards 1-16 (Common, Uncommon) print on standard card stock without foil. Same $21 shipped. The Worker (src/print.js printFinish) mirrors this.
+  function isFoil(card) { return Number(card && card.n) >= 17; }
+  function kindOf(card) { return isFoil(card) ? 'Foil Card' : 'Printed Card'; }
+  function printedAs(card) { return isFoil(card) ? 'foil print' : 'printed card'; }
   function orderBtnHtml(card, opt) {
     if (!card.code || !stampDevice() || (opt && opt.noOrder)) return '';
-    return '<button class="btn primary pc-order" type="button" data-pc="order">Order 1-of-1 Foil Card · $21 shipped</button>';
+    return '<button class="btn primary pc-order" type="button" data-pc="order">Order 1-of-1 ' + kindOf(card) + ' · $21 shipped</button>';
   }
-  function markOrdered(el) {
+  function markOrdered(el, card) {
     var row = el.querySelector('[id^="pc-order-row-"]'); if (!row) return;
-    row.innerHTML = '<button class="btn pc-ordered" type="button" disabled aria-disabled="true">1-of-1 Foil Card Ordered ✓</button>';
+    row.innerHTML = '<button class="btn pc-ordered" type="button" disabled aria-disabled="true">1-of-1 ' + kindOf(card) + ' Ordered ✓</button>';
   }
   function showPrintBanner(el, msg) {
     var sec = el.querySelector('.pc-print'); if (!sec || el.querySelector('.pc-banner')) return;
@@ -469,8 +474,8 @@
     var modal = document.createElement('div');
     modal.id = 'pc-print-modal'; modal.className = 'pc-modal'; modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-labelledby', 'pc-md-h');
-    modal.innerHTML = '<div class="pc-md"><h3 id="pc-md-h">Order a commemorative foil print</h3>' +
-      '<p>A standard 2.5″ × 3.5″ holographic foil trading card. This is a strict 1-of-1 print of your exact card' +
+    modal.innerHTML = '<div class="pc-md"><h3 id="pc-md-h">Order a commemorative ' + printedAs(card) + '</h3>' +
+      '<p>' + (isFoil(card) ? 'A standard 2.5″ × 3.5″ holographic foil trading card.' : 'A standard 2.5″ × 3.5″ trading card printed on regular card stock, without foil.') + ' This is a strict 1-of-1 print of your exact card' +
       (of ? ' (' + esc(of) + ')' : '') + '.</p>' +
       '<ul><li>$21 shipped worldwide.</li>' +
       '<li>Printed in weekly batches. Ships in about 1–2 weeks.</li>' +
@@ -495,7 +500,7 @@
       .then(function (x) {
         if (x.j && x.j.ok && x.j.checkout_url) { location.href = x.j.checkout_url; return; }
         if (btn) { btn.disabled = false; btn.textContent = idle; }
-        if (x.j && x.j.error === 'already_ordered') { closePrintModal(); markOrdered(el); toast(el, 'A foil print of this card has already been ordered.'); return; }
+        if (x.j && x.j.error === 'already_ordered') { closePrintModal(); markOrdered(el, card); toast(el, 'A print of this card has already been ordered.'); return; }
         toast(el, (x.j && x.j.message) || 'Couldn’t start checkout. Please try again.');
       })
       .catch(function () { if (btn) { btn.disabled = false; btn.textContent = idle; } toast(el, 'Couldn’t reach the server. Please try again.'); });
@@ -503,12 +508,13 @@
   function refreshOrderState(el, card, opt) {
     if (!card.code || !stampDevice() || (opt && opt.noOrder)) return;
     var returned = orderedParam() && orderedParam().toUpperCase() === String(card.code).toUpperCase();
-    if (returned) { markOrdered(el); showPrintBanner(el, 'Your commemorative foil print is confirmed. It’s a 1-of-1 keepsake of this card, $21 shipped, and goes out in the next weekly batch.'); }
+    var confirmed = 'Your commemorative ' + printedAs(card) + ' is confirmed. It’s a 1-of-1 keepsake of this card, $21 shipped, and goes out in the next weekly batch.';
+    if (returned) { markOrdered(el, card); showPrintBanner(el, confirmed); }
     var api = window.SS_API || ''; if (!api || !window.fetch) return;
     fetch(api + '/api/pow/print/status?card_id=' + encodeURIComponent(card.code))
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (j && j.ordered) { markOrdered(el); if (returned) showPrintBanner(el, 'Your commemorative foil print is confirmed. It’s a 1-of-1 keepsake of this card, $21 shipped, and goes out in the next weekly batch.'); }
+        if (j && j.ordered) { markOrdered(el, card); if (returned) showPrintBanner(el, confirmed); }
       }).catch(function () {});
   }
     async function mount(el, card, opt) {
@@ -532,7 +538,7 @@
       : '<div class="pc-fb">' + xBtn + saveBtn + copyBtn + '</div>') +
       (walkerLine(card) ? '<p class="pc-hint" style="color:#f7931a;font-weight:700">🚶 ' + esc(walkerLine(card)) + '</p>' : '') +
       '<p class="pc-hint">Your card shows your check-in date' + (xHandle(card) ? ', verify code and your ' + esc(xHandle(card)) + ' with a blue ✓ Verified' : ' and verify code') + '. <span class="pc-toast" role="status" aria-live="polite"></span></p></div>' +
-      '<section class="pc-print" aria-label="Foil print">' +
+      '<section class="pc-print" aria-label="Card print">' +
       '<div class="pc-row" id="pc-order-row-' + k + '">' + orderBtnHtml(card, opt) + '</div>' +
       (d.print_note ? '<p class="pc-fine">' + esc(d.print_note) + '</p>' : '') + '<p class="pc-fine">' + esc(d.not_affiliated) + '</p></section>';
     var faces = el.querySelectorAll('.pc-face');
