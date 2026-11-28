@@ -1,6 +1,7 @@
-// Hidden shop page (PREVIEW). Renders whatever GET /api/shop/products returns (the Worker's src/shop-catalog.js), so a new
-// product needs no change here. Copy rules (Grant): no odds, luck, win, bet, worth, value, prize, "limited edition",
-// valuable or resale wording; tee design / mockup images only.
+// Shop page. Renders GET /api/shop/products (the Worker's src/shop-catalog.js) plus a static printed-card listing
+// that links to the passport (/proof-of-walk/#your-cards). The card itself is not sold through this checkout.
+// Copy rules (Grant): no odds, luck, win, bet, worth, value, prize, "limited edition", valuable or resale wording;
+// no statue imagery in listing images.
 (function () {
   var API = "https://api.satoshistatues.workers.dev";
   var $ = function (id) { return document.getElementById(id); };
@@ -44,10 +45,30 @@
     });
   }
 
-  fetch(API + "/api/shop/products").then(function (r) { return r.json(); }).then(function (j) {
-    var list = (j && j.enabled && j.products) || [];
-    if (!list.length) { $("items").innerHTML = '<p class="sub">The shop isn’t open yet. Check back soon.</p>'; return; }
-    $("items").innerHTML = list.map(card).join("");
+  // Printed card is not a Stripe/Printful shop item: the walker orders from the card on their passport.
+  function printListing() {
+    return '<article class="item" data-id="printed-card">' +
+      '<div><img src="/shop/img/printed-card.jpg" alt="Proof of Walk card back, Common, card 01 of 21" width="1152" height="864" loading="lazy"></div>' +
+      '<div><h2>Physical printed card</h2>' +
+      '<div class="price">$21 <small>shipped</small></div>' +
+      '<p class="desc">Order a printed copy of a card you already earned on a Proof of Walk. You choose the card from your passport.</p>' +
+      '<ul class="details">' +
+        '<li>Cards 17–21 (Rare, Ultra rare and Legendary) print on holographic foil.</li>' +
+        '<li>Cards 1–16 (Common and Uncommon) print on standard card stock, without foil.</li>' +
+        '<li>One physical print per earned card.</li>' +
+        '<li>Optional commemorative keepsake. Ordering doesn’t change your rank or your card.</li>' +
+      '</ul>' +
+      '<a class="buy" href="/proof-of-walk/#your-cards">See which cards you can print</a>' +
+      '<p class="fine">Open your Proof of Walk passport to see the cards you’ve earned and order a print from the card. Shipping is included in the $21 price.</p></div></article>';
+  }
+
+  function show(list) {
+    var empty = !list.length ? '<p class="sub">The tee isn’t listed right now. You can still order a printed card from your passport.</p>' : '';
+    $("items").innerHTML = empty + list.map(card).join("") + printListing();
     list.forEach(function (p) { wire(document.querySelector('.item[data-id="' + p.id + '"]'), p); });
-  }).catch(function () { $("items").innerHTML = '<p class="sub">The shop isn’t open yet. Check back soon.</p>'; });
+  }
+
+  fetch(API + "/api/shop/products").then(function (r) { return r.json(); }).then(function (j) {
+    show((j && j.enabled && j.products) || []);
+  }).catch(function () { show([]); });
 })();

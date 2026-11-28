@@ -46,6 +46,13 @@ for name, text in [('page text', visible(main_html if '<main' in page else page)
     m = BAD.search(text); check(not m, f'{name}: no restricted wording' + (f' (found "{m.group(0)}")' if m else ''))
 imgs = re.findall(r'(?:src|href)="([^"]+\.(?:jpg|jpeg|png|webp|svg))"', main_html + js)
 check(not any(re.search(r'satoshi-[a-z]|statue|photo', i) for i in imgs), 'no statue imagery on the shop page ' + str(imgs))
+check('/shop/img/printed-card.jpg' in js, 'shop.js references the printed-card listing image')
+check('/proof-of-walk/#your-cards' in js, 'printed-card button links to the passport cards section')
+check('Physical printed card' in js, 'listing title is Physical printed card')
+check('$21' in js and 'holographic foil' in js and 'standard card stock' in js and 'One physical print per earned card' in js, 'listing states price, foil vs standard, and one print per card')
+check((ROOT / 'shop/img/printed-card.jpg').is_file(), 'shop/img/printed-card.jpg exists')
+# Image must be a card back (no statue photo in the shop listing). Path already checked above.
+
 if '--worker' in sys.argv:
     w = pathlib.Path(sys.argv[sys.argv.index('--worker') + 1])
     cat = strip_js((w / 'src/shop-catalog.js').read_text())

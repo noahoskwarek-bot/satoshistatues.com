@@ -2203,6 +2203,7 @@ CARD_GRID_CSS = CARDS_LINK_CSS + (
 
 POW_CSS = CARD_GRID_CSS + (
     '.pow-card{background:#161b22;border:1px solid #30363d;border-left:3px solid #f7931a;border-radius:10px;padding:14px;margin:14px 0}'
+    '#your-cards{scroll-margin-top:72px}'
     '.pow-rank{font-size:1.35rem;font-weight:800;color:#f7931a;margin:2px 0 4px}'
     '.pow-sub{font-size:.88rem;color:#8b949e;margin:0 0 8px}'
     '.pow-pips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}'
@@ -2499,7 +2500,7 @@ POW_JS = r"""<script src="/share.js"></script>
     var el = $('pow-me'); if (!el) return;
     if (!dev) { renderRecover(null); if (xNote && $('pow-rmsg')) $('pow-rmsg').textContent = xNote; el.innerHTML = '<div class="pow-rank">No rank yet</div><p class="pow-sub">Check in at a statue (within 150 m) to collect your first card. Open a statue on the <a href="/">map</a> or its page and tap <strong>Check in here</strong>.</p>' +
       '<h3 class="pow-cards-h">Your passport cards</h3><p class="cg-line">' + cardsLine(null) + '</p>' + gridHtml(null); wireGrid(el, null); return; }
-    post('/api/pow/me', { device_id: dev }).then(function (j) { if (j.ok) { renderMe(j.me); if (xPending) showConfirm(); else if (reopenPrintedCard(j.me)) {} else if (reopenStampedCard(j.me)) {} else if (location.hash === '#xlink' && $('xlink')) $('xlink').scrollIntoView({ block: 'center' }); } else off(el); }).catch(function () { off(el); });
+    post('/api/pow/me', { device_id: dev }).then(function (j) { if (j.ok) { renderMe(j.me); if (xPending) showConfirm(); else if (reopenPrintedCard(j.me)) {} else if (reopenStampedCard(j.me)) {} else if (location.hash === '#xlink' && $('xlink')) $('xlink').scrollIntoView({ block: 'center' }); else if (location.hash === '#your-cards') { var tc = $('your-cards'); if (tc) tc.scrollIntoView({ block: 'start' }); } } else off(el); }).catch(function () { off(el); });
   }
   function loadList() {
     var el = $('pow-list'); if (!el) return;
@@ -2554,7 +2555,7 @@ def pow_page(data):
     <div class="crumbs"><a href="/">Map</a> › Proof of Walk</div>
     <h1>👣 Proof of Walk{pv}</h1>
     <p class="sub">{e(pitch)}</p>
-    <div class="pow-card" id="pow-me" aria-live="polite">Loading…</div>
+    <div id="your-cards"><div class="pow-card" id="pow-me" aria-live="polite">Loading…</div></div>
     <p class="note pow-cards-link" style="font-size:.9rem">🗺️ Every statue you walk to is a card in your passport: that statue, your rank at the time, one of 21 Bitcoin quotes and a verify code.<br><a class="cards-link" href="/proof-of-walk/cards/">See the cards →</a></p>
     <div id="pow-recover"></div>
     <noscript><p class="note">Proof of Walk needs JavaScript.</p></noscript>
@@ -4272,10 +4273,11 @@ def load_home_tip(idx):
 
 
 # ---------- Shop (/shop/) ----------
-# Products come from the Worker (GET /api/shop/products, lb src/shop-catalog.js) and are rendered by /shop/shop.js, so a new
-# product needs no change here. Generated only when SHOP_LINK_ENABLED (otherwise the static hidden page in git is left alone).
-# Copy rules (Grant): no odds, luck, win, bet, worth, value, prize, "limited edition", valuable or resale wording; tee
-# mockups only, no statue imagery. tools/check_shop.py checks this page.
+# Products come from the Worker (GET /api/shop/products, lb src/shop-catalog.js) and are rendered by /shop/shop.js.
+# The printed-card listing is static in shop.js (it links to the passport; it is not a Worker checkout item).
+# Generated only when SHOP_LINK_ENABLED (otherwise the static hidden page in git is left alone).
+# Copy rules (Grant): no odds, luck, win, bet, worth, value, prize, "limited edition", valuable or resale wording;
+# no statue imagery. tools/check_shop.py checks this page.
 SHOP_CSS = (
     '.shop-banner{border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:.95rem}'
     '.shop-banner.ok{background:#12261a;border:1px solid #2ea043}.shop-banner.info{background:#161b22;border:1px solid #30363d}'
@@ -4290,14 +4292,14 @@ SHOP_CSS = (
     '.sizes span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:8px 12px;border:1px solid #30363d;border-radius:8px;font-weight:700;cursor:pointer;background:#0d1117}'
     '.sizes input:checked + span{border-color:#f7931a;color:#f7931a;box-shadow:0 0 0 1px #f7931a inset}.sizes input:focus-visible + span{outline:2px solid #58a6ff;outline-offset:2px}'
     '.buy{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:8px;font-weight:800;font-size:1rem;border:1px solid #f7931a;background:#f7931a;color:#0d1117;cursor:pointer;width:100%}'
-    '.buy[disabled]{opacity:.55;cursor:not-allowed}.fine{font-size:.8rem;color:#8b949e;margin-top:10px}.err{color:#ff7b72;font-size:.88rem;margin-top:8px;min-height:1.2em}'
+    '.buy[disabled]{opacity:.55;cursor:not-allowed}a.buy,a.buy:visited{text-decoration:none;color:#0d1117;box-sizing:border-box}.fine{font-size:.8rem;color:#8b949e;margin-top:10px}.err{color:#ff7b72;font-size:.88rem;margin-top:8px;min-height:1.2em}'
     '.shop-main{max-width:960px}'
 )
 
 
 def shop_page(data):
     title = 'Shop – Proof of Walk merch – satoshistatues.com'
-    desc = 'Proof of Walk merch from satoshistatues.com: the Genesis Block · The Original 10 World Tour Tee, printed to order and shipped to you.'
+    desc = 'Proof of Walk merch from satoshistatues.com: the Genesis Block tee, and a printed copy of a card you already earned, $21 shipped.'
     img = SITE + '/shop/img/genesis-block-tee-mockup.jpg'
     h = head(title, desc, SITE + '/shop/', img, 1152, 864, 'Genesis Block tee, front and back', f'<style>{SHOP_CSS}</style>')
     h = h.replace('class="top"', 'class="top"', 1)
@@ -4305,14 +4307,14 @@ def shop_page(data):
     body = (
         '  <main class="shop-main">\n'
         '    <h1>Shop</h1>\n'
-        '    <p class="sub">Proof of Walk merch, printed to order and shipped to you.</p>\n'
+        '    <p class="sub">Proof of Walk merch, printed to order and shipped to you. The tee is bought here; a printed card is ordered from your passport.</p>\n'
         '    <div id="banner"></div>\n'
         '    <div id="items"><p class="sub">Loading…</p></div>\n'
         '    <p class="fine">Questions about an order? Email <a href="mailto:' + SUPPORT_EMAIL + '">' + SUPPORT_EMAIL + '</a>. '
         'Payments are handled by Stripe. Your shipping address goes to our print partner to make and ship your order.</p>\n'
         '  </main>\n'
         f'  {footer(data)}\n'
-        '  <script src="/shop/shop.js?v=2"></script>\n'
+        '  <script src="/shop/shop.js?v=3"></script>\n'
     )
     return h + body + TAIL
 
