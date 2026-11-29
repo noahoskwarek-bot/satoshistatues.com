@@ -4335,7 +4335,7 @@ def shop_page(data):
         'Payments are handled by Stripe. Your shipping address goes to our print partner to make and ship your order.</p>\n'
         '  </main>\n'
         f'  {footer(data)}\n'
-        '  <script src="/shop/shop.js?v=5"></script>\n'
+        '  <script src="/shop/shop.js?v=6"></script>\n'
     )
     return h + body + TAIL
 
