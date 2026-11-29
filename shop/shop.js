@@ -89,7 +89,7 @@
 
   function show(list) {
     var empty = !list.length ? '<p class="sub">The tee isn’t listed right now. You can still order a printed card from your passport.</p>' : '';
-    $("items").innerHTML = empty + list.map(card).join("") + printListing();
+    $("items").innerHTML = empty + printListing() + list.map(card).join("");
     list.forEach(function (p) { wire(document.querySelector('.item[data-id="' + p.id + '"]'), p); });
     lazy3d();
   }
