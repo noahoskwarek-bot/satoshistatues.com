@@ -861,7 +861,7 @@ a{color:#f7931a}
 .top .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;border-radius:6px;min-width:0}
 .top .brand:focus-visible{outline:2px solid #f7931a;outline-offset:3px}
 .brand-logo{display:block;height:44px;width:auto}
-.top .tagline{color:#8b949e;font-size:.8rem;padding-left:12px;border-left:1px solid #30363d;line-height:1.3;max-width:15rem}
+.top .tagline{color:#8b949e;font-size:.95rem;padding-left:12px;border-left:1px solid #30363d;line-height:1.3;max-width:17rem}
 .top nav{display:flex;gap:8px;flex-wrap:wrap}
 .top nav a{color:#e6edf3;text-decoration:none;border:1px solid #30363d;border-radius:6px;padding:8px 12px;font-size:.88rem;min-height:44px;display:inline-flex;align-items:center}
 .top nav a:hover{border-color:#f7931a;color:#f7931a}
@@ -954,7 +954,8 @@ NAV_CSS = (
     '.ss-nav-toggle[aria-expanded="true"] .ss-nav-toggle-bars::after{top:0;transform:rotate(-45deg)}'
     '.nav-shop[hidden]{display:none!important}'
     'body.ss-nav-open{overflow:hidden}'
-    '@media (max-width:1399px){.top .tagline,header .tagline{font-size:.72rem;max-width:9.5rem;padding-left:10px}}'
+    '@media (max-width:1399px){.top .tagline,header .tagline{font-size:.85rem;max-width:11rem;padding-left:10px;line-height:1.25}}'
+    '@media (max-width:389px){.top .tagline,header .tagline{font-size:.78rem;max-width:8.5rem}.top .brand{flex-direction:column;align-items:flex-start;gap:3px}.top .brand .tagline{border-left:0;padding-left:0;max-width:none;white-space:nowrap}}'
     '@media (max-width:339px){.top .tagline,header .tagline{display:none}}'
     '@media (max-width:1199px){'
     '.top{padding:10px 12px;gap:8px}'
