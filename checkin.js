@@ -307,11 +307,11 @@ function checkinTooFarHtml(s, d, accuracy) {
     }
     function shareRow(p) {
       const url = d.url;
-      const more = `<div class="ci-share"><a class="btn" href="/?s=${s.page}">📤 Share card on the map</a><a class="btn" href="/#proof-of-walk">👣 My Proof of Walk</a></div>`;
+      const more = `<div class="ci-share"><a class="btn" href="/?s=${s.page}">📤 Share card on the map</a><a class="btn" href="/proof-of-walk/">👣 My Proof of Walk</a></div>`;
       // share.js (every statue page): share sheet + X with the check-in line. Older cached pages keep the X-only row.
       if (window.SSShare && d.shareName) return window.SSShare.row(ciXTags(`I just checked in at ${d.shareName} ⚡`, s), url, 'Share your check-in') + more;
       const x = `https://x.com/intent/post?text=${encodeURIComponent(shareText(p))}&url=${encodeURIComponent(url)}`;
-      return `<div class="ci-share"><a class="btn" href="${x}" target="_blank" rel="noopener noreferrer">Share on X</a><a class="btn" href="/?s=${s.page}">📤 Share card on the map</a><a class="btn" href="/#proof-of-walk">👣 My Proof of Walk</a></div>`;
+      return `<div class="ci-share"><a class="btn" href="${x}" target="_blank" rel="noopener noreferrer">Share on X</a><a class="btn" href="/?s=${s.page}">📤 Share card on the map</a><a class="btn" href="/proof-of-walk/">👣 My Proof of Walk</a></div>`;
     }
     function collected(p) {
       btn.hidden = true;
@@ -321,7 +321,7 @@ function checkinTooFarHtml(s, d, accuracy) {
       const note = box.querySelector('.ci-note');
       const what = box.querySelector('[data-ci-what]');
       if (what) what.hidden = true;
-      if (note) note.innerHTML = 'Saved in your Proof of Walk. <a href="/#proof-of-walk">My Proof of Walk</a> · <a href="/leaderboard/">Leaderboard</a>';
+      if (note) note.innerHTML = 'Saved in your Proof of Walk. <a href="/proof-of-walk/">My Proof of Walk</a> · <a href="/leaderboard/">Leaderboard</a>';
       box.classList.add('done');
     }
     function bumpCount() {

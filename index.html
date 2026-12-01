@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://unpkg.com https://giscus.app; style-src 'self' 'unsafe-inline' https://unpkg.com https://giscus.app; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.satoshistatues.workers.dev https://satoshistatues.goatcounter.com https://giscus.app; frame-src 'self' https://giscus.app; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script>if (location.hash === '#passport' || location.hash === '#proof-of-walk') location.replace('/proof-of-walk/');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
  
   <!-- Primary SEO -->
@@ -36,7 +37,7 @@
   <script src="/ss-nav.js" defer></script>
   <script>window.SS_API = "https://api.satoshistatues.workers.dev";window.SS_POW = true;window.SS_POWCARD = "/pow-card.js?v=4d21cd8623";</script>
   <script>window.SS_CI_WHAT = {"pay": "Check in to get your <a class=\"ci-cards\" href=\"/proof-of-walk/cards/\">Proof of Walk card</a>, add this statue to your Proof of Walk and claim free sats with a Lightning address while the giveaway lasts. No sign-up needed.", "free": "Check in to get your <a class=\"ci-cards\" href=\"/proof-of-walk/cards/\">Proof of Walk card</a> and add this statue to your Proof of Walk. No sign-up needed.", "near": "Check in at the nearest statue to get its <a class=\"ci-cards\" href=\"/proof-of-walk/cards/\">Proof of Walk card</a> and add it to your Proof of Walk. No sign-up needed. At giveaway statues you can also claim free sats."};</script>
-  <script src="/checkin.js?v=79c3f0ebe9"></script>
+  <script src="/checkin.js?v=888b0a3cac"></script>
   <style>.gw-badge{display:inline-block;font-size:.7rem;padding:2px 7px;border-radius:4px;margin-top:7px;font-weight:600;background:rgba(247,147,26,.12);border:1px solid rgba(247,147,26,.45);color:#f7931a;line-height:1.35}.gw-badge.gw-paused{background:#21262d;border-color:#30363d;color:#8b949e}.gw-badge[hidden],.gw-pop[hidden]{display:none!important}.gw-pop{background:#0d1117;border:1px solid #30363d;border-left:3px solid #f7931a;border-radius:8px;padding:8px 10px;margin:8px 0 10px;font-size:.82rem;line-height:1.45;color:#e6edf3}.gw-pop b{color:#f7931a}.gw-pop.gw-paused{border-left-color:#8b949e}.gw-pop.gw-paused b{color:#8b949e}.gw-pop .gw-links{margin-top:4px;font-size:.78rem}.gw-pop a{color:#f7931a;font-weight:600;text-decoration:none}.gw-pop a:hover{text-decoration:underline}.gw-pop .gw-links .gw-terms{color:#8b949e;font-weight:400}@media (max-width:768px){.gw-pop{font-size:.88rem;padding:10px 12px 0}.gw-pop .gw-links{margin-top:0}.gw-pop a{display:inline-flex;align-items:center;min-height:44px}}</style>
   <script>(function () {
   var API = window.SS_API || '', SLUGS = ["budapest", "lugano", "el-zonte", "vienna", "buenos-aires"], state = {};
@@ -740,16 +741,13 @@
     .pow-feature { background: linear-gradient(180deg, #1c2128, #161b22); border: 1px solid #f7931a; border-radius: 12px; padding: 14px; margin: 0 0 16px; box-shadow: 0 0 0 1px rgba(247,147,26,.15); }
     .pf-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .pf-top h2 { margin: 0; font-size: 1.15rem; color: #f7931a; }
-    .pf-how { font-size: .82rem; color: #58a6ff; text-decoration: none; white-space: nowrap; }
-    .pf-how:hover { text-decoration: underline; }
     .pf-count { font-size: 1rem; color: #8b949e; }
     .pf-count strong { font-size: 1.9rem; color: #e6edf3; font-weight: 800; letter-spacing: -.02em; margin-right: 2px; }
     .pow-feature .passport-progress { height: 10px; border-radius: 5px; margin: 8px 0 8px; }
     .pow-feature .passport-progress span { background: linear-gradient(90deg, #f7931a, #ffb347); }
     .pf-line { margin: 0 0 12px; font-size: .88rem; color: #c9d1d9; line-height: 1.4; }
-    .pf-open { width: 100%; }
+    .pf-open { width: 100%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; }
     /* ---- Passport modal (now the Proof of Walk quick view) ---- */
-    #passport-modal .modal { padding-top: 0; padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
     .pp-head { position: sticky; top: 0; z-index: 3; background: #161b22; padding: 14px 0 10px; margin-bottom: 4px; align-items: center; }
     .pp-hero { text-align: center; padding: 6px 0 4px; }
     .pp-count { font-size: 3rem; font-weight: 800; line-height: 1; color: #e6edf3; letter-spacing: -0.02em; }
@@ -777,7 +775,6 @@
     .pp-primary:disabled { opacity: 0.7; cursor: wait; }
     .pp-checkin { background: #238636; color: #fff; }
     .pp-checkin:hover { background: #2ea043; }
-    #passport-modal #geo-test-result { margin: 8px 0 4px; }
     #geo-test-result:empty { display: none; }
     .pp-section { font-size: 0.95rem; color: #e6edf3; margin: 18px 0 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .pp-section-sub { font-size: 0.75rem; color: #8b949e; font-weight: 400; }
@@ -883,7 +880,6 @@
       /* 90dvh, not just 90vh: on iOS (Chrome and Safari) vh is the viewport with the toolbars hidden, so a 90vh
          bottom sheet was taller than the visible area and its title and close button sat under the address bar. */
       .modal { max-height: 90vh; max-height: 90dvh; border-radius: 12px 12px 0 0; padding: 16px 14px 20px; }
-      #passport-modal .modal { max-height: 92vh; max-height: 92dvh; }
       .stamp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       .stamp-tile { min-height: 118px; }
       .stamp-ring { width: 58px; height: 58px; font-size: 1.7rem; }
@@ -927,11 +923,11 @@
     <div id="map"></div>
     <div class="sidebar">
       <section class="pow-feature" id="pow-feature" aria-labelledby="pow-feature-title">
-        <div class="pf-top"><h2 id="pow-feature-title">👣 Proof of Walk</h2><a class="pf-how" href="/proof-of-walk/">How it works →</a></div>
+        <div class="pf-top"><h2 id="pow-feature-title">👣 Proof of Walk</h2></div>
         <div class="pf-count"><strong id="pf-n">0</strong> of <span id="pf-total">13</span> statues visited</div>
         <div class="passport-progress pf-bar" aria-hidden="true"><span id="pf-bar"></span></div>
         <p class="pf-line" id="pf-line">Walk to a Satoshi statue, check in and collect its card.</p>
-        <button class="pp-primary pf-open" id="pf-open" type="button" onclick="openPassport()">👣 Open my Proof of Walk</button>
+        <a class="pp-primary pf-open" id="pf-open" href="/proof-of-walk/">👣 Open my Proof of Walk</a>
       </section>
       <div class="loc-head">
         <h2 id="locations-title">Locations</h2>
@@ -1002,56 +998,6 @@
         <p class="support-p"><span class="support-line">Questions? <a href="mailto:support@satoshistatues.com">support@satoshistatues.com</a></span><span class="support-line x-disc" id="x-disclaimer">SatoshiStatues.com is not affiliated with or endorsed by X Corp. ‘Verified’ means the walker signed in with that X account. It is not X’s own verification badge.</span></p>
         <!-- BUILD:SUPPORT:END -->
       </footer>
-    </div>
-  </div>
-  <div class="modal-backdrop" id="passport-modal" role="dialog" aria-modal="true" aria-labelledby="passport-title">
-    <div class="modal pp-modal">
-      <div class="modal-head pp-head">
-        <h2 id="passport-title">👣 My Proof of Walk</h2>
-        <button class="modal-close" type="button" aria-label="Close" onclick="closeModals()">✕</button>
-      </div>
-      <div class="pp-hero">
-        <div class="pp-count" aria-live="polite"><span id="pp-n">0</span><span class="pp-of">/ <span id="pp-total">11</span></span></div>
-        <div class="pp-label" id="passport-sub">statues visited</div>
-        <div class="passport-progress"><span id="passport-bar"></span></div>
-        <a class="pp-rank" id="pp-rank" href="/proof-of-walk/" hidden></a>
-      </div>
-      <div class="pp-complete" id="pp-complete" hidden>
-        <div class="pp-complete-badge"><span class="pp-trophy" aria-hidden="true">🏆</span><div><strong>Proof of Walk complete!</strong><span id="pp-complete-sub">You visited every Satoshi statue on Earth.</span></div></div>
-        <img class="badge-preview" id="complete-preview" alt="Proof of Walk complete share card: I visited every Satoshi statue on Earth" />
-        <div class="card-share" data-card-complete><button class="ghost-btn" type="button" data-card="share">📤 Share card</button><a class="ghost-btn" id="complete-x" href="#" target="_blank" rel="noopener noreferrer">Share on X</a><button class="ghost-btn" type="button" data-card="save">⬇️ Save image</button><button class="ghost-btn" type="button" data-card="story">📱 Story</button></div>
-      </div>
-      <div class="pp-actions">
-        <button class="pp-primary pp-checkin" type="button" id="checkin-here-btn" onclick="checkInHere()">📍 Check in here</button>
-        <button class="pp-primary" type="button" id="share-main" onclick="sharePassport()">📤 Share my Proof of Walk</button>
-      </div>
-      <p class="ci-what pp-what" id="pp-ci-what" hidden></p>
-      <script>(function () { var W = window.SS_CI_WHAT, el = document.getElementById('pp-ci-what'); if (W && el) { el.innerHTML = W.near; el.hidden = false; } })();</script>
-      <div class="checkin-msg" id="geo-test-result" aria-live="polite"></div>
-      <section class="pp-pow" aria-labelledby="pp-pow-title">
-        <h3 class="pp-pow-title" id="pp-pow-title"><a href="/proof-of-walk/">How Proof of Walk works →</a></h3>
-        <p class="pp-pow-tag">Bitcoin has “proof of work.” We have proof of walk.</p>
-        <p>Visit a Satoshi statue anywhere in the world, tap “Check in here,” and collect that city’s card in your Proof of Walk. No signup, no cost.</p>
-        <ul class="pp-pow-ranks">
-          <li>✅ <strong>Confirmed:</strong> your first card</li>
-          <li>🧱 <strong>Genesis Block:</strong> cards from any 3 of the original 10 statues</li>
-          <li>⚡ <strong>Full Node:</strong> You've verified the network on foot</li>
-        </ul>
-        <p class="pp-pow-last">Some statues even pay you free sats (tiny bits of bitcoin) for checking in. New to Bitcoin? <a href="https://www.walletofsatoshi.com/" target="_blank" rel="noopener">Get a free wallet in 2 minutes →</a></p>
-      </section>
-      <h3 class="pp-section">Cards <span class="pp-section-sub">Tap a card to flip it, share it or print it</span></h3>
-      <p class="cg-line" id="pp-cards-line"></p>
-      <ul class="cg-grid" id="passport-list" aria-label="Your Proof of Walk cards"></ul>
-      <div class="cg-view" id="pp-card-view" aria-live="polite" hidden></div>
-      <p class="cg-more"><a class="cards-link" href="/proof-of-walk/cards/">About the cards →</a></p>
-      <p class="pp-home-note" style="font-size:.85rem;color:#8b949e;margin:6px 0 12px"><strong style="color:#c9d1d9">Your Proof of Walk lives on this device. No password.</strong> <a href="/proof-of-walk/#xlink" style="color:#58a6ff">Link your X</a> to move it to a new phone. <a href="/proof-of-walk/#recover" style="color:#58a6ff">Lost your phone? Sign in with X to restore your Proof of Walk</a></p>
-      <h3 class="pp-section" id="pp-soon-title">Coming soon <span class="pp-section-sub">Not counted yet</span></h3>
-      <ul class="cg-grid" id="passport-soon"></ul>
-      <div class="pp-foot">
-        <p class="modal-note">Tap <strong>Check in here</strong> when you're within 150 m of a statue to collect its card. Cards are saved in this browser. Each check-in also goes to the <a href="/leaderboard/">leaderboard</a> with a random device ID: your location is only checked, never stored. <a href="/privacy/">Privacy</a></p>
-        <div class="pp-lb"><a class="pp-lb-link" href="/leaderboard/">🏆 Leaderboard</a><button class="pp-link" type="button" onclick="lbNickPrompt()">✏️ Leaderboard name</button></div>
-        <button class="pp-link" type="button" id="geo-test-btn" onclick="testLocation()">📡 Test my location</button>
-      </div>
     </div>
   </div>
   <div class="modal-backdrop" id="comments-modal" role="dialog" aria-modal="true" aria-labelledby="comments-title">
@@ -2006,30 +1952,6 @@
         geoErrorHtml(err).then(html => setMsg(s, 'warn', html));
       }, GEO_OPTS);
     }
-    function testLocation() {
-      const out = document.getElementById('geo-test-result');
-      const btn = document.getElementById('geo-test-btn');
-      const show = (cls, html) => { out.className = `checkin-msg ${cls}`; out.innerHTML = html; btn.disabled = false; btn.textContent = '📡 Test my location'; };
-      if (!('geolocation' in navigator)) {
-        show('warn', `This browser can't share its location.<div class="geo-diag">Details: no navigator.geolocation · secure: ${window.isSecureContext ? 'yes' : 'no'} · ${detectPlatform().label}</div>`);
-        return;
-      }
-      btn.disabled = true; btn.textContent = '📡 Locating…';
-      out.className = 'checkin-msg'; out.textContent = 'Asking your browser for your location…';
-      navigator.geolocation.getCurrentPosition(pos => {
-        const { latitude, longitude, accuracy } = pos.coords;
-        let best = null;
-        checkable.forEach(st => {
-          const d = haversineM(latitude, longitude, st.lat, st.lng);
-          if (!best || d < best.d) best = { st, d };
-        });
-        const inRange = best && best.d <= checkinRadius(best.st);
-        const near = best ? ` Nearest statue: <strong>${best.st.name}</strong>, about ${fmtDist(best.d)} away${inRange ? ', close enough to check in! 🟠' : '.'}` : '';
-        show('ok', `✅ Location works. Accuracy about ±${fmtDist(accuracy || 0)}.${near}<div class="geo-diag">Details: permission granted · secure: ${window.isSecureContext ? 'yes' : 'no'} · ${detectPlatform().label}</div>`);
-      }, err => {
-        geoErrorHtml(err).then(html => show('warn', html));
-      }, GEO_OPTS);
-    }
     function updatePassportCounter() {
       const n = visitedCount(), total = checkable.length;
       const pBtn = document.getElementById('passport-btn');  // header button removed (menu link + homepage card instead); guard kept
@@ -2039,12 +1961,6 @@
       document.getElementById('pf-bar').style.width = `${total ? (100 * n / total) : 0}%`;
       document.getElementById('pf-open').textContent = n === 0 ? '👣 Start my Proof of Walk' : n === total && total ? '🏆 Open my Proof of Walk' : '👣 Open my Proof of Walk';
       document.getElementById('pf-line').textContent = n === 0 ? `${total} statues to find. Walk to one, check in and collect its card.` : n === total && total ? 'Full set! You visited every statue.' : `${total - n} to go. Walk to the next statue and collect its card.`;
-      document.getElementById('pp-n').textContent = n;
-      document.getElementById('pp-total').textContent = total;
-      document.getElementById('passport-sub').textContent = n === total && total ? '🏆 Full set! Every statue visited.'
-        : n === 0 ? `statues visited · ${total} to find` : `statues visited · ${total - n} to go`;
-      document.getElementById('passport-bar').style.width = `${total ? (100 * n / total) : 0}%`;
-      renderComplete(document.getElementById('passport-modal').classList.contains('open'));
     }
     // ----- Proof of Walk complete (every counted statue stamped). ?preview=complete shows it without real stamps. -----
     const PREVIEW_COMPLETE = new URLSearchParams(location.search).get('preview') === 'complete';
@@ -2052,18 +1968,6 @@
     function completeShareText() {
       const t = checkable.length;
       return `I visited every Satoshi statue on Earth 🟠 ${t}/${t} cards in my Proof of Walk @satoshistatue21`;
-    }
-    function renderComplete(draw) {
-      const box = document.getElementById('pp-complete');
-      if (!box) return;
-      const on = isComplete(), t = checkable.length;
-      box.hidden = !on;
-      if (!on) return;
-      document.getElementById('pp-complete-sub').textContent = visitedCount() < t
-        ? `Preview: this is what you'll see with all ${t} cards.`
-        : `You visited every Satoshi statue on Earth: all ${t} cards.`;
-      document.getElementById('complete-x').href = xIntent(completeShareText(), SITE_URL + '/');
-      if (draw) { try { document.getElementById('complete-preview').src = drawCard({ complete: true }).toDataURL('image/jpeg', 0.85); } catch (e) {} }
     }
     const FLAGS = { Hungary: '🇭🇺', Switzerland: '🇨🇭', 'El Salvador': '🇸🇻', Japan: '🇯🇵', Vietnam: '🇻🇳', USA: '🇺🇸', Italy: '🇮🇹', China: '🇨🇳', Slovenia: '🇸🇮', Austria: '🇦🇹', Argentina: '🇦🇷' };
     function flagOf(s) { return s.city === 'Hong Kong' ? '🇭🇰' : (FLAGS[s.country] || '🗿'); }
@@ -2169,98 +2073,6 @@
     }
     window.SSCollectibleShare = { meta: collectibleMeta, preload: preloadCollectible, cache: powShareCache };
     const TIER = n => n === 21 ? ['Legendary', 5] : n === 20 ? ['Ultra rare', 4] : n >= 17 ? ['Rare', 3] : n >= 11 ? ['Uncommon', 2] : ['Common', 1];
-    function cardsLineHtml() {
-      const m = powMe, n = visitedCount(), total = checkable.length;
-      if (m && m.order) return `🗺️ <strong>Cards collected: ${n}</strong> of ${total} · ⚡ Full Node ✓`;
-      if (m && m.genesis) return `🗺️ <strong>Cards collected: ${n}</strong> of ${total} · 🧱 Genesis Block ✓`;
-      if (m) return `🗺️ <strong>Cards collected: ${m.genesis_progress || 0} of ${m.genesis_at || 3} to Genesis</strong>` + (n > (m.genesis_progress || 0) ? ` · ${n} of ${total} in all` : '');
-      return n ? `🗺️ <strong>Cards collected: ${n} of ${total}</strong>` : '🗺️ <strong>Cards collected: 0 of 3 to Genesis</strong>';
-    }
-    function stampTile(s, opts = {}) {
-      const got = !opts.soon && isVisited(s);
-      const card = got ? homeCardFor(s) : null, rk = card ? card.rank : null, n = card ? Number(card.n) || 0 : 0, t = n ? TIER(n) : null, nn = String(n).padStart(2, '0');
-      const cls = ['cg-tile', got ? 'got' : opts.soon ? 'soon' : 'locked', t ? 't' + t[1] : '', opts.just === s.slug ? 'just' : ''].filter(Boolean).join(' ');
-      const date = opts.soon ? 'Coming soon' : got ? fmtDate(passport[s.slug].date) : 'Not yet';
-      const label = `${s.name}, ${s.city}, ${s.country}: ${opts.soon ? 'coming soon' : got ? (t ? `card ${nn} of 21, ${t[0]}, ` : '') + 'collected ' + date + '. Tap to open the card' : 'not collected yet. Tap to see it on the map'}`;
-      const art = opts.soon ? '' : `<span class="cg-art" style="background-image:url(/img/cards/art/thumb/${s.page}.jpg)"></span>`;
-      return `<li><button class="${cls}" type="button" ${got ? 'data-card-open' : 'data-stamp'}="${s.slug}" aria-label="${escHtml(label)}">${art}
-        ${got ? (t ? `<span class="cg-no" aria-hidden="true">${nn}/21</span>` : '') + (rk ? `<span class="cg-badge" aria-hidden="true">${RANK_EMOJI[rk]}</span>` : '') : `<span class="cg-lock" aria-hidden="true">${opts.soon ? flagOf(s) : '🔒'}</span>`}
-        <span class="cg-cap"><span class="cg-name">${escHtml(shortName(s))}</span>${t ? `<span class="cg-tier">${'◆'.repeat(t[1])} ${t[0]}</span>` : ''}<span class="cg-date">${date}</span></span></button></li>`;
-    }
-    function renderPassportList(justSlug) {
-      document.getElementById('passport-list').innerHTML = checkable.map(s => stampTile(s, { just: justSlug })).join('');
-      document.getElementById('pp-cards-line').innerHTML = cardsLineHtml();
-      const soon = statues.filter(s => !isCheckable(s));
-      document.getElementById('passport-soon').innerHTML = soon.map(s => stampTile(s, { soon: true })).join('');
-      document.getElementById('pp-soon-title').hidden = !soon.length;
-    }
-    function openCardView(s) {
-      const box = document.getElementById('pp-card-view');
-      if (!box || !isVisited(s)) return;
-      box.hidden = false;
-      box.innerHTML = `<div class="cg-view-bar"><button type="button" data-card-close>✕ Close card</button><button type="button" data-stamp="${s.slug}">🗺️ See it on the map</button></div><div class="pc" id="pp-card-mount"><p class="cg-hint">Loading your card…</p></div>`;
-      const card = homeCardFor(s), mountEl = document.getElementById('pp-card-mount');
-      if (!card) { mountEl.innerHTML = `<p class="cg-hint">${powMe ? 'This check-in is saved only in this browser, so it has no GPS-verified card yet. Check in again at the statue to collect it.' : 'Couldn’t load your card right now. Try again in a moment.'}</p>`; return; }
-      const go = () => window.PowCard.mount(mountEl, card).then(() => box.scrollIntoView({ block: 'start', behavior: 'smooth' }));
-      if (window.PowCard) { go(); return; }
-      const sc = document.createElement('script'); sc.src = window.SS_POWCARD || '/pow-card.js'; sc.onload = () => window.PowCard && go(); document.head.appendChild(sc);
-    }
-    function showStatueFromPassport(s) {
-      const index = statues.indexOf(s);
-      closeModals();
-      if (isMobile) {
-        map.flyTo([s.lat, s.lng], 6, { duration: 0.6 });
-        openDetail(s, index);
-      } else {
-        goToStatue(s, s.marker, index);
-      }
-    }
-    // One-tap check-in from the passport: finds the nearest statue and stamps it if within range.
-    function checkInHere() {
-      const out = document.getElementById('geo-test-result');
-      const btn = document.getElementById('checkin-here-btn');
-      const show = (cls, html) => { out.className = `checkin-msg ${cls}`; out.innerHTML = html; btn.disabled = false; btn.textContent = '📍 Check in here'; };
-      if (!('geolocation' in navigator)) {
-        show('warn', `This browser can't share its location, so check-in isn't available here.<div class="geo-diag">Details: no navigator.geolocation · secure: ${window.isSecureContext ? 'yes' : 'no'} · ${detectPlatform().label}</div>`);
-        return;
-      }
-      btn.disabled = true; btn.textContent = '📡 Locating…';
-      out.className = 'checkin-msg'; out.textContent = 'Finding your location…';
-      navigator.geolocation.getCurrentPosition(pos => {
-        const { latitude, longitude, accuracy } = pos.coords;
-        let best = null;
-        checkable.forEach(st => {
-          const d = haversineM(latitude, longitude, st.lat, st.lng);
-          if (!best || d < best.d) best = { st, d };
-        });
-        if (!best) { show('warn', 'No statues to check in to yet.'); return; }
-        const s = best.st;
-        if (best.d <= checkinRadius(s)) {
-          if (isVisited(s)) { show('ok', `✓ You're at <strong>${s.name}</strong>. You collected its card on ${fmtDate(passport[s.slug].date)}.`); return; }
-          btn.textContent = '🏆 Saving…';
-          lbSubmit(s, pos.coords).then(r => {
-            if (r.rejected) { show('warn', r.html); return; }
-            passport[s.slug] = { date: new Date().toISOString() };
-            trackCheckin(s);
-            const saved = savePassport();
-            refreshVisitedUI(s);
-            if (r.pow && r.pow.me) powMe = r.pow.me;
-            preloadCollectible(s);
-            renderPassportList(s.slug);
-            refreshBadge();
-            show('ok', (saved
-              ? `🗺️ Card collected! The <strong>${s.city}</strong> card is in your Proof of Walk. That's ${visitedCount()} of ${checkable.length}.`
-              : `🟠 You're at ${s.name}, but this browser won't let us save the card (private mode?).`) + r.html + (/pc-reveal/.test(r.html) ? '' : shareRowHtml(s)));
-            powMountReveal();
-          });
-        } else {
-          const acc = accuracy && accuracy > CHECKIN_RADIUS_M ? ` Your location is only accurate to about ${fmtDist(accuracy)}.` : '';
-          show('warn', `Nearest statue: <strong>${s.name}</strong>, about <strong>${fmtDist(best.d)}</strong> away. Get within ${checkinRadius(s)} m to collect its card.${acc}`);
-        }
-      }, err => {
-        geoErrorHtml(err).then(html => show('warn', html));
-      }, GEO_OPTS);
-    }
     function openModal(id) {
       document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
       document.getElementById(id).classList.add('open');
@@ -2269,33 +2081,8 @@
       document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
     }
     // Proof of Walk rank in the passport (only when the build sets window.SS_POW; the Worker is the source of truth).
-    function powHomeRank() {
-      const el = document.getElementById('pp-rank');
-      if (!el || !window.SS_POW || !window.SS_API || !window.fetch) return;
-      let dev = null; try { dev = localStorage.getItem('satoshiDevice.v1'); } catch (e) {}
-      const idle = () => { el.innerHTML = '👣 Proof of Walk: check in at a statue for your first card →'; el.hidden = false; };
-      if (!dev) return idle();
-      fetch(window.SS_API + '/api/pow/me', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device_id: dev }) })
-        .then(r => r.json()).then(j => {
-          if (!j || !j.ok) { el.hidden = true; return; }
-          powMe = j.me; renderPassportList(); preloadVisitedCollectibles();
-          if (!j.me.rank || !j.me.rank.label) return idle();
-          el.innerHTML = (j.me.order ? '⚡ <strong>Full Node</strong> on Proof of Walk · ' + j.me.distinct_stamps + ' cards'
-            : j.me.genesis ? '🧱 <strong>Genesis Block</strong> on Proof of Walk · collect 1 more card to reach Full Node'
-            : '👣 <strong>' + j.me.genesis_progress + ' of ' + (j.me.genesis_at || 3) + ' cards to Genesis</strong> on Proof of Walk') + ' →';
-          el.hidden = false;
-        }).catch(() => { el.hidden = true; });
-    }
-    function openPassport() {
-      updatePassportCounter();
-      powHomeRank();
-      renderPassportList();
-      loadCardFonts();
-      refreshBadge();
-      openModal('passport-modal');
-      renderComplete(true);
-      document.querySelector('#passport-modal .modal').scrollTop = 0;
-    }
+    // The home-page collection modal is retired: Proof of Walk lives on /proof-of-walk/ (hub). Kept so any old caller still works.
+    function openPassport() { location.href = '/proof-of-walk/'; }
     const SITE_URL = 'https://www.satoshistatues.com';
     function shareBase() {
       const n = visitedCount(), total = checkable.length;
@@ -2330,7 +2117,7 @@
     function loadCardFonts() {
       if (cardFontsReady || !document.fonts || !document.fonts.load) return;
       Promise.all([document.fonts.load('800 40px "InterCard"'), document.fonts.load('500 40px "InterCard"')])
-        .then(() => { cardFontsReady = true; badge = null; if (isComplete() && document.getElementById('passport-modal').classList.contains('open')) renderComplete(true); }).catch(() => {});
+        .then(() => { cardFontsReady = true; }).catch(() => {});
     }
     const cardPhotos = {};
     // Passport share card: the statue's illustrated city card art (img/cards/art/<page>.jpg), same as the Proof of Walk cards
@@ -2617,53 +2404,6 @@
       for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
       return new Blob([arr], { type: head.match(/:(.*?);/)[1] });
     }
-    let badge = null; // { url, blob, file }
-    function refreshBadge(force) {
-      badge = null;
-      // Lazy: the passport badge image is only drawn when the user taps Share my Proof of Walk.
-      if (force) {
-      try {
-        const url = drawBadge().toDataURL('image/png');
-        const blob = dataUrlToBlob(url);
-        let file = null;
-        try { file = new File([blob], 'proof-of-walk.png', { type: 'image/png' }); } catch (e) {}
-        badge = { url, blob, file };
-      } catch (e) { badge = null; }
-      }
-      document.getElementById('share-main').textContent = '📤 Share my Proof of Walk';
-    }
-    function canShareFile() {
-      return !!(badge && badge.file && navigator.canShare && navigator.share && navigator.canShare({ files: [badge.file] }));
-    }
-    function sharePassport() {
-      // Keep this synchronous up to navigator.share() so iOS keeps the tap's user-activation.
-      if (!badge) refreshBadge(true);
-      const text = shareText();
-      if (canShareFile()) {
-        navigator.share({ files: [badge.file], text, title: 'Proof of Walk' })
-          .catch(e => { if (!e || e.name !== 'AbortError') { downloadBadge(); copyShareText(); } });
-        return;
-      }
-      if (navigator.share) {
-        navigator.share({ text, title: 'Proof of Walk' })
-          .catch(e => { if (!e || e.name !== 'AbortError') copyShareText(); });
-        return;
-      }
-      downloadBadge();
-      copyShareText('Image downloaded and text copied. Paste it into your post!');
-    }
-    function downloadBadge() {
-      if (!badge) refreshBadge(true);
-      if (!badge) { toast("Couldn't create the image in this browser."); return; }
-      const a = document.createElement('a');
-      const objUrl = URL.createObjectURL(badge.blob);
-      a.href = objUrl;
-      a.download = 'proof-of-walk.png';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(objUrl), 4000);
-    }
     function copyText(text) {
       if (navigator.clipboard && window.isSecureContext) {
         return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
@@ -2743,18 +2483,12 @@
     document.addEventListener('click', e => {
       const ci = e.target.closest('[data-checkin]');
       if (ci) { const s = bySlug(ci.dataset.checkin); if (s) checkIn(s, ci); return; }
-      const sp = e.target.closest('[data-stamp]');
-      if (sp) { const s = bySlug(sp.dataset.stamp); if (s) showStatueFromPassport(s); return; }
-      const co = e.target.closest('[data-card-open]');
-      if (co) { const s = bySlug(co.dataset.cardOpen); if (s) openCardView(s); return; }
-      if (e.target.closest('[data-card-close]')) { const b = document.getElementById('pp-card-view'); b.hidden = true; b.innerHTML = ''; return; }
       const cm = e.target.closest('[data-comments]');
       if (cm) { const s = bySlug(cm.dataset.comments); if (s) openComments(s); return; }
       if (e.target.classList && e.target.classList.contains('modal-backdrop')) closeModals();
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
     updatePassportCounter();
-    if (PREVIEW_COMPLETE) setTimeout(openPassport, 300);
 
     statues.forEach((s, index) => {
       const fullLocation = `${s.city}, ${s.country}`;
@@ -2898,10 +2632,7 @@
       });
     }
     function openFromLocation() {
-      if (location.hash === '#proof-of-walk' || location.hash === '#passport') {  // old /#passport and /passport/ links land here too
-        if (location.hash === '#passport') { try { history.replaceState(null, '', '#proof-of-walk'); } catch (e) {} }
-        openPassport(); return;
-      }
+      if (location.hash === '#proof-of-walk' || location.hash === '#passport') { location.replace('/proof-of-walk/'); return; }  // old links (also handled early in <head>)
       const dk = deepKey();
       if (!dk.key) return;
       const s = statueFromLocation();

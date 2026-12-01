@@ -73,7 +73,8 @@ else:
 # Home: no header progress button any more (Proof of Walk is a menu link + the homepage card); tip toggle id is depended on by JS and load_home_tip
 home = (ROOT / 'index.html').read_text(encoding='utf-8')
 check('id="passport-btn"' not in home, 'home: header passport/Proof of Walk button should be removed')
-check('id="pow-feature"' in home and 'onclick="openPassport()"' in home, 'home: Proof of Walk card with openPassport() missing')
+check('id="pow-feature"' in home and 'id="pf-open" href="/proof-of-walk/"' in home, 'home: Proof of Walk card linking to /proof-of-walk/ missing')
+check('id="passport-modal"' not in home, 'home: retired collection modal (#passport-modal) is still in the page')
 check('Every Satoshi Statue on Earth' in home and 'Every Satoshi Statue on Earth' in (ROOT / 'vienna/index.html').read_text(encoding='utf-8'), 'tagline missing from home or a statue page')
 check('id="tip-toggle"' in home, 'home: tip-toggle id missing')
 check('id="tip-box"' in home, 'home: tip-box missing')

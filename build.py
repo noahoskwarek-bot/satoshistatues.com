@@ -2238,6 +2238,8 @@ POW_CSS = CARD_GRID_CSS + (
     '.pow-hero-l{color:#8b949e;font-size:.9rem;margin:6px 0 10px}'
     '.pow-bar{height:10px;background:#21262d;border-radius:5px;overflow:hidden;max-width:420px;margin:0 auto}'
     '.pow-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f7931a,#ffb347);transition:width .4s}'
+    '.pow-hero-how{font-size:.88rem;color:#c9d1d9;margin:10px auto 0;max-width:34rem}'
+    '.pow-hero-complete{margin:12px auto 0;padding:10px 12px;border:1px solid #f7931a;border-radius:10px;background:#1f1a0d;color:#f2cc60;font-size:.92rem;max-width:34rem}.pow-hero-complete[hidden]{display:none}.pow-hero-complete strong{color:#f7931a}'
     '.pow-hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}'
     '.pow-hero-cta .btn{font-size:.9rem}'
 )
@@ -2296,16 +2298,61 @@ POW_JS = r"""<script src="/share.js"></script>
   var MAP = JSON.parse(document.body.getAttribute('data-pow-map') || '[]');
   // Hub progress "N of M statues visited" (same count the home page shows): this browser's saved check-ins, or the
   // Worker's count once /api/pow/me answers, whichever is higher. localStorage key and API fields are unchanged.
+  var HERO = { n: 0, t: MAP.length, names: [] };
   function heroUpdate(me) {
     var bar = $('pow-hero-bar'); if (!bar) return;
     var local = {}; try { local = JSON.parse(get('satoshiPassport.v1')) || {}; } catch (e) {}
-    var n = MAP.filter(function (m) { return local[m.slug] && local[m.slug].date; }).length;
+    var have = {}; MAP.forEach(function (m) { if (local[m.slug] && local[m.slug].date) have[m.slug] = 1; });
+    if (me && me.slugs) me.slugs.forEach(function (sl) { have[sl] = 1; });
+    var names = MAP.filter(function (m) { return have[m.slug]; }).map(function (m) { return m.short || m.name; });
+    var n = names.length;
     if (me && me.distinct_stamps > n) n = Math.min(me.distinct_stamps, MAP.length);
-    var t = MAP.length;
+    var t = MAP.length; HERO = { n: n, t: t, names: names };
     $('pow-hero-n').textContent = n; $('pow-hero-total').textContent = t;
     $('pow-hero-l').textContent = t && n === t ? '🏆 Every statue visited. Full set!' : n === 0 ? 'statues visited · ' + t + ' to find' : 'statues visited · ' + (t - n) + ' to go';
     bar.style.width = (t ? 100 * n / t : 0) + '%';
+    if ($('pow-hero-complete')) $('pow-hero-complete').hidden = !(t && n === t);
   }
+  // "Share my Proof of Walk": draws the share image on a canvas (same text and look as the old home badge) and shares or downloads it.
+  var SITE_URL = 'https://www.satoshistatues.com';
+  function heroShareText() {
+    return HERO.n > 0 ? 'I\u2019ve visited ' + HERO.n + ' of ' + HERO.t + ' Satoshi statues \uD83D\uDFE0 Collect yours at ' + SITE_URL + ' #Bitcoin'
+      : 'Starting my Proof of Walk \uD83D\uDFE0 ' + HERO.t + ' Satoshi statues to find around the world. Collect yours at ' + SITE_URL + ' #Bitcoin';
+  }
+  function drawHeroShare() {
+    var W = 1200, H = 630, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d'), F = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+    x.fillStyle = '#0d1117'; x.fillRect(0, 0, W, H);
+    var g = x.createRadialGradient(0, 0, 40, 0, 0, 700); g.addColorStop(0, 'rgba(247,147,26,0.30)'); g.addColorStop(1, 'rgba(247,147,26,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#f7931a'; x.fillRect(0, 0, W, 8);
+    x.textBaseline = 'alphabetic'; x.fillStyle = '#f7931a'; x.font = '800 30px ' + F; x.fillText('\uD83D\uDC63 PROOF OF WALK', 64, 90);
+    var done = HERO.t && HERO.n === HERO.t;
+    x.fillStyle = '#e6edf3'; x.font = '800 150px ' + F; x.fillText(HERO.n + ' of ' + HERO.t, 64, 270);
+    x.fillStyle = '#8b949e'; x.font = '500 38px ' + F; x.fillText(done ? '\uD83C\uDFC6 Every Satoshi statue on Earth visited' : 'Satoshi statues visited', 64, 332);
+    x.fillStyle = '#21262d'; x.beginPath(); x.roundRect ? x.roundRect(64, 372, 1072, 26, 13) : x.rect(64, 372, 1072, 26); x.fill();
+    x.fillStyle = '#f7931a'; var w = HERO.t ? Math.max(HERO.n ? 26 : 0, 1072 * HERO.n / HERO.t) : 0; if (w) { x.beginPath(); x.roundRect ? x.roundRect(64, 372, w, 26, 13) : x.rect(64, 372, w, 26); x.fill(); }
+    x.fillStyle = '#c9d1d9'; x.font = '500 32px ' + F;
+    var words = (HERO.names.length ? HERO.names.join(' \u00B7 ') : 'Walk to a statue, check in, collect its card.').split(' '), line = '', y = 462, lines = 0;
+    words.forEach(function (wd) { var t = line ? line + ' ' + wd : wd; if (x.measureText(t).width > 1072 && line) { if (lines < 2) x.fillText(line, 64, y); y += 44; lines++; line = wd; } else line = t; });
+    if (lines < 3 && line) x.fillText(line, 64, y);
+    x.fillStyle = '#8b949e'; x.font = '600 28px ' + F; x.fillText('satoshistatues.com \u00B7 Every Satoshi Statue on Earth', 64, 590);
+    return c;
+  }
+  function heroDataBlob(url) { var p = url.split(','), bin = atob(p[1]), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: 'image/png' }); }
+  function heroCopy(text) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok;
+  }
+  function heroShare() {
+    var msg = $('pow-share-msg'), text = heroShareText(), blob, file = null;
+    try { blob = heroDataBlob(drawHeroShare().toDataURL('image/png')); try { file = new File([blob], 'proof-of-walk.png', { type: 'image/png' }); } catch (e) {} }
+    catch (e) { if (msg) msg.textContent = 'Couldn\u2019t create the image in this browser.'; return; }
+    var dl = function () { var a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = 'proof-of-walk.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); };
+    var fallback = function () { dl(); var ok = heroCopy(text); if (msg) msg.textContent = ok ? 'Image downloaded and text copied. Paste it into your post!' : 'Image downloaded.'; };
+    if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], text: text, title: 'Proof of Walk' }).catch(function (e) { if (!e || e.name !== 'AbortError') fallback(); }); return; }
+    if (navigator.share) { navigator.share({ text: text, title: 'Proof of Walk' }).catch(function (e) { if (!e || e.name !== 'AbortError') fallback(); }); return; }
+    fallback();
+  }
+  if ($('pow-share')) $('pow-share').addEventListener('click', heroShare);
   heroUpdate(null);
   var off = function (el) { if (el) el.innerHTML = '<p class="pow-sub">Proof of Walk isn’t switched on yet.</p>'; };
   if (!A || !window.fetch) { off($('pow-me')); off($('pow-list')); off($('pow-roll')); return; }
@@ -2573,6 +2620,8 @@ def pow_page(data):
     lds = ld(breadcrumb_ld([('Map', SITE + '/'), ('Proof of Walk', canonical)]))
     out = pow_body_tag(pow_head(data, title, desc, canonical, lds), data, 'main')
     pv = '<span class="pow-preview">Preview</span>' if pow_cfg(data).get('preview') else ''
+    soon = [x for x in data['statues'] if x['status'] not in CHECKABLE]
+    soon_html = ('<h2 id="pow-soon-h">Coming soon</h2><p class="note">Not counted yet: ' + ', '.join(f'<a href="/{x["page"]}/">{e(x["city"])}</a>' for x in soon) + '.</p>') if soon else ''
     out += f"""  <main>
     <div class="crumbs"><a href="/">Map</a> › Proof of Walk</div>
     <h1>👣 Proof of Walk{pv}</h1>
@@ -2581,9 +2630,13 @@ def pow_page(data):
       <div class="pow-hero-n" aria-live="polite"><span id="pow-hero-n">0</span><span class="pow-hero-of">of <span id="pow-hero-total">{sum(1 for x in data['statues'] if x['status'] in CHECKABLE)}</span></span></div>
       <div class="pow-hero-l" id="pow-hero-l">statues visited</div>
       <div class="pow-bar" aria-hidden="true"><span id="pow-hero-bar"></span></div>
-      <div class="pow-hero-cta"><a class="btn primary" href="/">📍 Find a statue near you</a><a class="btn" href="/#proof-of-walk">Quick view on the map</a></div>
+      <div class="pow-hero-complete" id="pow-hero-complete" hidden><span aria-hidden="true">🏆</span> <strong>Proof of Walk complete!</strong> You visited every Satoshi statue on Earth.</div>
+      <p class="pow-hero-how">Walk to a statue and tap <strong>Check in here</strong> within 150 m to collect its card. No sign-up, no cost.</p>
+      <div class="pow-hero-cta"><a class="btn primary" href="/">📍 Find a statue near you</a><button class="btn" type="button" id="pow-share">📤 Share my Proof of Walk</button></div>
+      <div class="pow-fine" id="pow-share-msg" aria-live="polite"></div>
     </section>
     <div id="your-cards"><div class="pow-card" id="pow-me" aria-live="polite">Loading…</div></div>
+    {soon_html}
     <p class="note pow-cards-link" style="font-size:.9rem">🗺️ Every statue you walk to is a card in your Proof of Walk: that statue, your rank at the time, one of 21 Bitcoin quotes and a verify code.<br><a class="cards-link" href="/proof-of-walk/cards/">See the cards →</a></p>
     <div id="pow-recover"></div>
     <noscript><p class="note">Proof of Walk needs JavaScript.</p></noscript>
@@ -4205,8 +4258,8 @@ def test_statue_page(t, data):
 
 # ---------- /passport/ → home page passport (redirect page) ----------
 # Nothing links to /passport/; it used to 404. GitHub Pages has no server redirects, so this is a meta refresh +
-# location.replace page. /#passport opens the passport modal on the home page (see openFromLocation in index.html).
-PASSPORT_TARGET = SITE + '/#proof-of-walk'
+# location.replace page. The home-page collection modal is retired: /passport/ now goes to the Proof of Walk hub, /proof-of-walk/.
+PASSPORT_TARGET = SITE + '/proof-of-walk/'
 
 
 def passport_redirect_page():
@@ -4217,12 +4270,12 @@ def passport_redirect_page():
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Proof of Walk · Satoshi Statues</title>
   <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="{SITE}/" />
+  <link rel="canonical" href="{PASSPORT_TARGET}" />
   <meta http-equiv="refresh" content="0; url={PASSPORT_TARGET}" />
   <script>location.replace("{PASSPORT_TARGET}");</script>
 </head>
 <body>
-  <p>Your Proof of Walk is on the <a href="{PASSPORT_TARGET}">home page</a>.</p>
+  <p>Your Proof of Walk is on the <a href="{PASSPORT_TARGET}">Proof of Walk page</a>.</p>
 </body>
 </html>
 '''
