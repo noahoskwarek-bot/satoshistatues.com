@@ -1009,7 +1009,7 @@ def header_html(extra_actions='', home=False):
         brand = (
             f'<div class="header-left">'
             f'<h1><a class="brand-link" href="/" title="Satoshi Nakamoto Statues: map home">{LOGO_IMG}</a></h1>'
-            f'<p class="tagline">Find every Satoshi statue on Earth</p>'
+            f'<p class="tagline">Every Satoshi Statue on Earth</p>'
             f'</div>'
         )
         if not extra_actions:
@@ -1020,7 +1020,7 @@ def header_html(extra_actions='', home=False):
     else:
         brand = (
             f'<a class="brand" href="/" title="Satoshi Nakamoto Statues: map home">{LOGO_IMG}'
-            f'<span class="tagline">Find every Satoshi statue on Earth</span></a>'
+            f'<span class="tagline">Every Satoshi Statue on Earth</span></a>'
         )
     return (
         f'  <header class="top" data-ss-nav>\n'
@@ -4183,7 +4183,7 @@ def test_statue_page(t, data):
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/" title="Satoshi Nakamoto Statues: map home">{LOGO_IMG}<span class="tagline">Find every Satoshi statue on Earth</span></a>
+    <a class="brand" href="/" title="Satoshi Nakamoto Statues: map home">{LOGO_IMG}<span class="tagline">Every Satoshi Statue on Earth</span></a>
   </header>
   <main class="tp">
     <h1>🧪 {e(t["name"])}</h1>
