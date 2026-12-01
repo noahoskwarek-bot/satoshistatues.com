@@ -894,7 +894,7 @@
   <header class="top" data-ss-nav>
     <div class="header-left"><h1><a class="brand-link" href="/" title="Satoshi Nakamoto Statues: map home"><img class="brand-logo" src="/brand/logo-lockup.svg" width="310" height="88" alt="Satoshi Nakamoto Statues" /></a></h1><p class="tagline">Every Satoshi Statue on Earth</p></div>
     <div class="ss-header-end">
-      <div class="ss-header-actions"><span class="ss-desktop-action"><button class="reset-btn" type="button" onclick="resetMap()">Reset Map</button></span><span class="ss-desktop-action"><button class="tip-btn tip-primary tip-toggle" id="tip-toggle" type="button" aria-controls="tip-box" onclick="showTip()">₿ Tip</button></span></div>
+      <div class="ss-header-actions"></div>
       <nav class="ss-nav" aria-label="Site">
         <ul class="ss-nav-primary">
           <li><a href="/">🗺️ Map</a></li><li><a href="/proof-of-walk/">Proof of Walk</a></li><li><a href="/21-nodes/">21 Nodes</a></li><li><a href="/leaderboard/">🏆 Leaderboard</a></li><li><a href="/shop/" class="nav-shop">Shop</a></li>
@@ -910,7 +910,7 @@
         </button>
         <div class="ss-nav-backdrop" id="ss-nav-backdrop" hidden></div>
         <div class="ss-nav-panel" id="ss-nav-panel" hidden>
-          <div class="ss-panel-actions"><button class="reset-btn" type="button" onclick="resetMap()">Reset Map</button><button class="tip-btn tip-primary" type="button" onclick="showTip()">₿ Tip</button></div>
+          
           <ul class="ss-nav-panel-list">
             <li><a href="/">🗺️ Map</a></li><li><a href="/proof-of-walk/">Proof of Walk</a></li><li><a href="/21-nodes/">21 Nodes</a></li><li><a href="/leaderboard/">🏆 Leaderboard</a></li><li><a href="/shop/" class="nav-shop">Shop</a></li><li><a href="/timeline/">Timeline</a></li><li><a href="/before-you-arrive/">Before you arrive</a></li>
           </ul>
@@ -1790,13 +1790,6 @@
     function zoomOut() {
       fitAll(true);
     }
-    function showTip() {
-      const b = document.getElementById('tip-box');
-      const sb = b.closest('.sidebar');  // scroll only the sidebar, not the page (keeps the header in view)
-      if (sb) sb.scrollBy({ top: b.getBoundingClientRect().top - sb.getBoundingClientRect().top - 12, behavior: 'smooth' });
-      else b.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 1600);
-    }
     function copyTipAddress() {
       const a = "bc1qy5u3uarfgqspuxj807qj8egq0w5ncdft7wem8v", b = document.getElementById("tip-copy");
       const done = () => { b.textContent = "Copied ✓"; setTimeout(() => b.textContent = "Copy", 2000); };
@@ -1817,11 +1810,6 @@
         if (box.open && !pv.firstChild) pv.innerHTML = '<iframe src="/embed/" title="Embed preview" loading="lazy"></iframe>';
       });
     })();
-    function resetMap() {
-      map.closePopup();
-      clearActiveCards();
-      zoomOut();
-    }
     map.on('popupclose', function() {
       if (suppressZoomOut) return;
       clearActiveCards();
@@ -2660,16 +2648,28 @@
     }
     function nearbyMsg(t) {
       const out = document.getElementById('nearby-out');
-      out.innerHTML = `<p class="nb-msg">${t}</p>`;
+      out.innerHTML = `<div class="nb-msg">${t}</div>`;
       out.hidden = false;
     }
     function findNearby() {
       trackNearby();
       const btn = document.getElementById('nearby-btn'), out = document.getElementById('nearby-out');
-      const off = () => { btn.disabled = false; btn.textContent = '📍 Nearby Statues'; nearbyMsg('Location is off. Pick a statue from the map or list.'); };
+      let done = false, wd = null;
+      // Shown when location is blocked, unavailable or slow (checkin.js geoErrorHtml has the iPhone / Chrome / Safari fix steps).
+      const off = (err) => {
+        done = true; clearTimeout(wd); btn.disabled = false; btn.textContent = '📍 Nearby Statues';
+        const fallback = 'Location is off. Pick a statue from the map or list.';
+        if (err && err.code && typeof geoErrorHtml === 'function') geoErrorHtml(err).then(h => nearbyMsg(h + ' <br>You can still pick a statue from the map or list.'), () => nearbyMsg(fallback));
+        else nearbyMsg(fallback);
+        out.scrollIntoView({ block: 'nearest' });
+      };
       if (!navigator.geolocation) { off(); return; }
       btn.disabled = true; btn.textContent = '📍 Locating…';
+      nearbyMsg('Asking your phone for its location…');
+      wd = setTimeout(() => { if (!done) off({ code: 3, message: 'no answer from the browser' }); }, 20000);  // some iOS browsers never call back
       navigator.geolocation.getCurrentPosition(pos => {
+        if (done) return;
+        done = true; clearTimeout(wd);
         btn.disabled = false; btn.textContent = '📍 Nearby Statues';
         const { latitude, longitude } = pos.coords;
         // nearby_eligible (from build.py) leaves out statues not standing at a known spot, e.g. not installed or donated
@@ -2682,7 +2682,7 @@
           + `<a class="nb-dir" href="https://www.google.com/maps/dir/?api=1&destination=${st.lat},${st.lng}" target="_blank" rel="noopener noreferrer">Get Directions</a></li>`).join('') + '</ol>';
         out.hidden = false;
         focusStatue(near[0].st);
-      }, off, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+      }, err => { if (!done) off(err); }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
     }
     // Run once the map and the (inline) statue markers are ready and layout has settled.
     map.whenReady(() => requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -2692,6 +2692,11 @@
         if (ez) focusStatue(ez);
       }
       openFromLocation();
+      // /?near=1 (links from the card share pages): ask for location once, fly to the nearest statue and show distance. Denied = message + the map.
+      if (new URLSearchParams(location.search).get('near') === '1') {
+        try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+        findNearby();
+      }
     })));
     window.addEventListener('hashchange', openFromLocation);
   </script>

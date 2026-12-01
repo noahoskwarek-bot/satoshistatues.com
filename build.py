@@ -999,25 +999,14 @@ def header_html(extra_actions='', home=False):
     primary_lis = ''.join(f'<li>{a}</li>' for a in primary)
     more_lis = ''.join(f'<li>{a}</li>' for a in more)
     panel_lis = ''.join(f'<li>{a}</li>' for a in all_items)
-    panel_actions = ''
+    panel_actions = ''  # no ₿ Tip / Reset Map in the header or menu (removed on Noah's request); the tip box stays at the bottom of the page
     if home:
-        panel_actions = (
-            '<div class="ss-panel-actions">'
-            '<button class="reset-btn" type="button" onclick="resetMap()">Reset Map</button>'
-            '<button class="tip-btn tip-primary" type="button" onclick="showTip()">₿ Tip</button>'
-            '</div>'
-        )
         brand = (
             f'<div class="header-left">'
             f'<h1><a class="brand-link" href="/" title="Satoshi Nakamoto Statues: map home">{LOGO_IMG}</a></h1>'
             f'<p class="tagline">Every Satoshi Statue on Earth</p>'
             f'</div>'
         )
-        if not extra_actions:
-            extra_actions = (
-                '<span class="ss-desktop-action"><button class="reset-btn" type="button" onclick="resetMap()">Reset Map</button></span>'
-                '<span class="ss-desktop-action"><button class="tip-btn tip-primary tip-toggle" id="tip-toggle" type="button" aria-controls="tip-box" onclick="showTip()">₿ Tip</button></span>'
-            )
     else:
         brand = (
             f'<a class="brand" href="/" title="Satoshi Nakamoto Statues: map home">{LOGO_IMG}'
@@ -1472,7 +1461,7 @@ def checkin_box(s, data):
     if s.get('checkin_radius_m'):
         attrs['data-radius'] = radius
     a = ' '.join(f'{k}="{e(str(v))}"' for k, v in attrs.items())
-    return (f'\n    <style>{CHECKIN_CSS}</style><div class="checkin-box" data-ss-checkin {a}>'
+    return (f'\n    <style>{CHECKIN_CSS}</style><div class="checkin-box" id="check-in-here" data-ss-checkin {a}>'
             f'<div class="ci-row"><button class="btn ci-btn" type="button" data-ss-checkin-btn>📍 Check in here</button>'
             f'<span class="ci-stamp" hidden></span>'
             f'<a class="ci-map" href="/?s={s["page"]}">🗺️ Open on the map</a></div>'
@@ -2241,6 +2230,13 @@ POW_CSS = CARD_GRID_CSS + (
     '.pow-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f7931a,#ffb347);transition:width .4s}'
     '.pow-hero-how{font-size:.88rem;color:#c9d1d9;margin:10px auto 0;max-width:34rem}'
     '.pow-hero-complete{margin:12px auto 0;padding:10px 12px;border:1px solid #f7931a;border-radius:10px;background:#1f1a0d;color:#f2cc60;font-size:.92rem;max-width:34rem}.pow-hero-complete[hidden]{display:none}.pow-hero-complete strong{color:#f7931a}'
+    '.pow-near-out{margin:12px auto 0;max-width:34rem;text-align:left;background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:10px 12px;font-size:.9rem;color:#c9d1d9}'
+    '.pow-near-out[hidden]{display:none}.pow-near-head{margin:0 0 6px}.pow-near-head strong{color:#f7931a}'
+    '.pow-near-list{list-style:none;margin:6px 0;padding:0}.pow-near-list li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;padding:6px 0;border-top:1px solid #21262d}.pow-near-list li:first-child{border-top:0}'
+    '.pow-near-list .nb-name{grid-column:1;color:#e6edf3;font-weight:700;text-decoration:none}.pow-near-list .nb-dist{grid-column:1;color:#8b949e;font-size:.8rem}'
+    '.pow-near-list .nb-dir{grid-column:2;grid-row:1/span 2;color:#f7931a;font-weight:600;font-size:.82rem;padding:10px 0;white-space:nowrap}'
+    '.pow-near-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pow-near-go .btn{font-size:.88rem}'
+    '.pow-near-err details{margin:6px 0}.pow-near-err ul{margin:6px 0 6px 18px}.pow-near-err .geo-diag{font-size:.72rem;color:#6e7681;margin-top:6px;word-break:break-word}'
     '.pow-hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}'
     '.pow-hero-cta .btn{font-size:.9rem}'
 )
@@ -2354,6 +2350,40 @@ POW_JS = r"""<script src="/share.js"></script>
     fallback();
   }
   if ($('pow-share')) $('pow-share').addEventListener('click', heroShare);
+  // "Find a statue near you": runs right here on the tap (iOS needs the tap for the location prompt), lists the nearest statues with
+  // distance and a link to each statue's Check in here box. Denied / unavailable / slow location shows a visible message (checkin.js geoErrorHtml).
+  function nearDist(a, b, c, d) { var R = 6371000, rad = Math.PI / 180, p = (c - a) * rad, q = (d - b) * rad, h = Math.sin(p / 2) * Math.sin(p / 2) + Math.cos(a * rad) * Math.cos(c * rad) * Math.sin(q / 2) * Math.sin(q / 2); return 2 * R * Math.asin(Math.sqrt(h)); }
+  function nearFmt(m) {
+    var km = m / 1000, mi = m / 1609.344, k = m < 1000 ? Math.round(m) + ' m' : (km < 10 ? km.toFixed(1) : Math.round(km).toLocaleString()) + ' km', i = mi < 1 ? mi.toFixed(1) + ' mi' : (mi < 10 ? mi.toFixed(1) : Math.round(mi).toLocaleString()) + ' mi';
+    return /^en-US$/i.test(navigator.language || '') ? i + ' (' + k + ')' : k + ' (' + i + ')';
+  }
+  var NEAR_LINKS = '<div class="pow-near-go"><a class="btn" href="/">🗺️ Open the map</a></div>';
+  function nearShow(h) { var o = $('pow-near-out'); o.innerHTML = h; o.hidden = false; }
+  function nearOk(lat, lng) {
+    var list = MAP.filter(function (m) { return m.near !== false && typeof m.lat === 'number'; }).map(function (m) { return { m: m, d: nearDist(lat, lng, m.lat, m.lng) }; })
+      .sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
+    if (!list.length) return nearShow('<p class="pow-near-head">No statues to check in at yet.</p>' + NEAR_LINKS);
+    var f = list[0], here = f.d <= (f.m.r || 150), nm = esc(f.m.short || f.m.name), go = '/' + esc(f.m.page) + '/#check-in-here';
+    nearShow('<p class="pow-near-head">' + (here ? '📍 You\u2019re at <strong>' + nm + '</strong>. Open its page and tap <strong>Check in here</strong>.' : 'Nearest statue: <strong>' + nm + '</strong>, ' + esc(nearFmt(f.d)) + ' away. Get within ' + (f.m.r || 150) + ' m to check in.') + '</p>' +
+      '<ol class="pow-near-list">' + list.map(function (x, k) { return '<li><a class="nb-name" href="/' + esc(x.m.page) + '/#check-in-here">' + (k === 0 ? 'Nearest: ' : '') + esc(x.m.short || x.m.name) + '</a><span class="nb-dist">' + esc(nearFmt(x.d)) + ' away</span>' +
+        '<a class="nb-dir" href="https://www.google.com/maps/dir/?api=1&destination=' + x.m.lat + ',' + x.m.lng + '" target="_blank" rel="noopener noreferrer">Get Directions</a></li>'; }).join('') + '</ol>' +
+      '<div class="pow-near-go"><a class="btn primary" href="' + go + '">' + (here ? '📍 Check in at ' : '📍 Go to ') + nm + '</a><a class="btn" href="/?s=' + esc(f.m.page) + '">🗺️ Open on the map</a></div>');
+  }
+  function nearFail(err, why) {
+    var fin = function (h) { nearShow('<div class="pow-near-err">' + h + '</div>' + NEAR_LINKS); };
+    if (err && window.geoErrorHtml) { window.geoErrorHtml(err).then(fin, function () { fin('We couldn\u2019t get your location right now.'); }); }
+    else fin(why || 'We couldn\u2019t get your location right now. You can still pick a statue on the map.');
+  }
+  function findNear() {
+    var btn = $('pow-near'), label = btn.textContent;
+    if (!navigator.geolocation) return nearFail(null, 'Your browser can\u2019t share its location here, so we can\u2019t find the nearest statue. You can still pick one on the map.');
+    btn.disabled = true; btn.textContent = '📍 Locating…'; nearShow('<p class="pow-near-head">Asking your phone for its location…</p>');
+    var done = false, end = function () { done = true; clearTimeout(wd); btn.disabled = false; btn.textContent = label; };
+    var wd = setTimeout(function () { if (done) return; end(); nearFail(null, 'Finding your location took too long. Check that Location Services are on and try again, or pick a statue on the map.'); }, 20000);
+    navigator.geolocation.getCurrentPosition(function (pos) { if (done) return; end(); nearOk(pos.coords.latitude, pos.coords.longitude); },
+      function (err) { if (done) return; end(); nearFail(err); }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+  }
+  if ($('pow-near')) $('pow-near').addEventListener('click', findNear);
   heroUpdate(null);
   var off = function (el) { if (el) el.innerHTML = '<p class="pow-sub">Proof of Walk isn’t switched on yet.</p>'; };
   if (!A || !window.fetch) { off($('pow-me')); off($('pow-list')); off($('pow-roll')); return; }
@@ -2605,7 +2635,8 @@ POW_JS = r"""<script src="/share.js"></script>
 POW_JS = POW_JS.replace('__SUPPORT__', SUPPORT_EMAIL)
 
 def pow_map_attr(data):
-    m = [{'slug': s['slug'], 'name': s['name'], 'short': pow_names([s['slug']], data), 'page': s['page']} for s in data['statues'] if s['status'] in CHECKABLE]
+    m = [{'slug': s['slug'], 'name': s['name'], 'short': pow_names([s['slug']], data), 'page': s['page'], 'lat': s['lat'], 'lng': s['lng'],
+          'near': nearby_eligible(s), 'r': int(s.get('checkin_radius_m') or 150)} for s in data['statues'] if s['status'] in CHECKABLE]
     return e(json.dumps(m, ensure_ascii=False))
 
 
@@ -2633,8 +2664,10 @@ def pow_page(data):
       <div class="pow-bar" aria-hidden="true"><span id="pow-hero-bar"></span></div>
       <div class="pow-hero-complete" id="pow-hero-complete" hidden><span aria-hidden="true">🏆</span> <strong>Proof of Walk complete!</strong> You visited every Satoshi statue on Earth.</div>
       <p class="pow-hero-how">Walk to a statue and tap <strong>Check in here</strong> within 150 m to collect its card. No sign-up, no cost.</p>
-      <div class="pow-hero-cta"><a class="btn primary" href="/">📍 Find a statue near you</a><button class="btn" type="button" id="pow-share">📤 Share my Proof of Walk</button></div>
+      <div class="pow-hero-cta"><button class="btn primary" type="button" id="pow-near">📍 Find a statue near you</button><button class="btn" type="button" id="pow-share">📤 Share my Proof of Walk</button></div>
       <div class="pow-fine" id="pow-share-msg" aria-live="polite"></div>
+      <div class="pow-near-out" id="pow-near-out" aria-live="polite" hidden></div>
+      <noscript><p class="pow-fine">JavaScript is off. <a href="/">Open the map</a> to find a statue.</p></noscript>
     </section>
     <div id="your-cards"><div class="pow-card" id="pow-me" aria-live="polite">Loading…</div></div>
     {soon_html}
@@ -2653,7 +2686,7 @@ def pow_page(data):
     {footer(data)}
   </main>
 """
-    return out + api_script() + POW_JS + '\n' + TAIL
+    return out + api_script() + checkin_script() + POW_JS + '\n' + TAIL
 
 
 def pow_roll_page(data):
@@ -3003,7 +3036,7 @@ def card_share_page(data, key, s):
     <p class="sub">at {e(s['label'])} · {e(s['city'])}, {e(s['country'])}</p>
     <img class="cs-hero" src="/{card_og_img(rs, s['page'])}" width="1200" height="630" alt="{e(alt)}" />
     <p class="note">Someone walked to {e(card_phrase(s))} and earned <strong>{e(label)}</strong> on Proof of Walk: {e(rule)}. Every check-in is checked by GPS on the spot.</p>
-    <div class="cs-go"><a class="btn primary" href="/">📍 Find a statue near you</a><a class="btn" href="/proof-of-walk/">👣 Start your Proof of Walk</a></div>
+    <div class="cs-go"><a class="btn primary" href="/?near=1">📍 Find a statue near you</a><a class="btn" href="/proof-of-walk/">👣 Start your Proof of Walk</a></div>
     <h2>How it works</h2>
     <ol class="cs-steps">
       <li>Walk to any Satoshi statue on the <a href="/">map</a>.</li>
@@ -4312,7 +4345,7 @@ def fellow_travelers_redirect_page():
 # Statue pages reuse the home page's tip box verbatim (same Bitcoin address, QR image and buttons), taken from the
 # <section class="tip-box"> in index.html, so both always point at the same tip wallet. Tips are never offered inside
 # the giveaway widget (legal: keep tipping out of the claim flow); the box sits at the bottom of the page, and the
-# home header's '₿ Tip' button is added to the statue page's top nav (it scrolls to the box).
+# (the header '₿ Tip' button that used to scroll to it was removed).
 HOME_TIP = {'html': '', 'button': ''}
 TIP_CSS = ('.tip-box{background:#161b22;border:1px solid #30363d;border-left:3px solid #f7931a;border-radius:10px;padding:12px 14px;'
            'margin:16px 0;font-size:.82rem;color:#8b949e;line-height:1.45;scroll-margin-top:12px;transition:box-shadow .3s}'
@@ -4336,11 +4369,7 @@ def load_home_tip(idx):
     addr = re.search(r'<div class="btc-address"[^>]*>\s*([a-zA-Z0-9]+)\s*</div>', sec)
     if not addr or f'bitcoin:{addr.group(1)}' not in sec:
         raise SystemExit('tip-box address not found in index.html')
-    # The home header's '₿ Tip' button (same markup/classes); on statue pages it sits in the top nav and jumps to the box.
-    btn = re.search(r'<button class="[^"]*\btip-toggle\b[^"]*" id="tip-toggle"[^>]*>.*?</button>', idx, re.S)
-    if not btn:
-        raise SystemExit('tip-toggle button not found in index.html')
-    HOME_TIP['button'] = btn.group(0)
+    HOME_TIP['button'] = ''  # the header '₿ Tip' button was removed; the tip box itself stays on statue pages
     sec = sec.replace('src="btc-tip-qr.png"', 'src="/btc-tip-qr.png"')  # statue pages live one folder down
     a = json.dumps(addr.group(1))
     js = ('<script>function copyTipAddress(){var a=' + a + ',b=document.getElementById("tip-copy");'

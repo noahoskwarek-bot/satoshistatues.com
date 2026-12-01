@@ -76,14 +76,24 @@ check('id="passport-btn"' not in home, 'home: header passport/Proof of Walk butt
 check('id="pow-feature"' in home and 'id="pf-open" href="/proof-of-walk/"' in home, 'home: Proof of Walk card linking to /proof-of-walk/ missing')
 check('id="passport-modal"' not in home, 'home: retired collection modal (#passport-modal) is still in the page')
 check('Every Satoshi Statue on Earth' in home and 'Every Satoshi Statue on Earth' in (ROOT / 'vienna/index.html').read_text(encoding='utf-8'), 'tagline missing from home or a statue page')
-check('id="tip-toggle"' in home, 'home: tip-toggle id missing')
+check('id="tip-toggle"' not in home, 'home: header ₿ Tip button (#tip-toggle) should be removed')
 check('id="tip-box"' in home, 'home: tip-box missing')
 check('BUILD:HEADER:BEGIN' in home, 'home: BUILD:HEADER markers missing')
 
-# Statue pages keep the tip CTA
+# Statue pages: header ₿ Tip button gone; the tip box itself (bottom of page) stays
 vienna = (ROOT / 'vienna/index.html').read_text(encoding='utf-8')
-check('id="tip-toggle"' in vienna, 'vienna: tip-toggle missing')
-check('₿ Tip' in vienna, 'vienna: Tip label missing')
+check('id="tip-toggle"' not in vienna, 'vienna: header tip-toggle should be removed')
+check('id="tip-box"' in vienna and 'id="tip-copy"' in vienna, 'vienna: per-page tip box / copy-address missing')
+# No ₿ Tip or Reset Map button/link in any page's header or menu, and no leftover handlers pointing at them
+for hp in sorted(ROOT.glob('**/index.html')):
+    if any(x in hp.parts for x in ('node_modules', '.git', 'vendor')):
+        continue
+    t = hp.read_text(encoding='utf-8')
+    for m in re.finditer(r'<header class="top".*?</header>', t, re.S):
+        h = m.group(0)
+        check('Reset Map' not in h and 'resetMap(' not in h, f'{hp.relative_to(ROOT)}: Reset Map still in header/menu')
+        check('₿ Tip' not in h and 'showTip(' not in h and 'tip-toggle' not in h, f'{hp.relative_to(ROOT)}: ₿ Tip still in header/menu')
+check('resetMap' not in home and 'showTip' not in home, 'home: stale resetMap()/showTip() references')
 
 print(f'checked {headers} pages with the shared header (Shop {"visible" if SHOP_ON else "hidden"}, {shop_visible} visible Shop links)')
 if failed:
