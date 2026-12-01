@@ -4335,9 +4335,44 @@ def shop_page(data):
         'Payments are handled by Stripe. Your shipping address goes to our print partner to make and ship your order.</p>\n'
         '  </main>\n'
         f'  {footer(data)}\n'
-        '  <script src="/shop/shop.js?v=6"></script>\n'
+        '  <script src="/shop/shop.js?v=7"></script>\n'
     )
     return h + body + TAIL
+
+
+# Security meta tags (M1, Dec 2026 security review). A <meta> CSP can't carry frame-ancestors, report-uri/report-to or
+# sandbox; those need real HTTP headers (Cloudflare in front of GitHub Pages). 'unsafe-inline' stays in script-src for now:
+# the pages use inline <script> blocks and inline on* handlers (including ones built in JS template strings), which a
+# hash list can't cover. Don't add hashes or nonces without removing every inline handler first: a hash or nonce makes
+# browsers ignore 'unsafe-inline' and would break them. Allowed origins: GoatCounter, Leaflet/markercluster (unpkg),
+# giscus, ArcGIS tiles (img-src https:), and the Worker API.
+CSP = '; '.join([
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://gc.zgo.at https://unpkg.com https://giscus.app",
+    "style-src 'self' 'unsafe-inline' https://unpkg.com https://giscus.app",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data:",
+    "connect-src 'self' https://api.satoshistatues.workers.dev https://satoshistatues.goatcounter.com https://giscus.app",
+    "frame-src 'self' https://giscus.app",
+    "media-src 'self' blob:",
+    "worker-src 'self' blob:",
+    "manifest-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+])
+SECURITY_META = (f'  <meta http-equiv="Content-Security-Policy" content="{CSP}" />\n'
+                 '  <meta name="referrer" content="strict-origin-when-cross-origin" />\n')
+_SEC_RE = re.compile(r'[ \t]*<meta (?:http-equiv="Content-Security-Policy"|name="referrer") [^>]*>\n')
+
+
+def add_security_meta(page):
+    """Put the CSP + referrer meta right after <meta charset> (before any script). Idempotent: index.html is
+    both the template we read and the file we write, so old tags are replaced, never stacked."""
+    page = _SEC_RE.sub('', page)
+    m = re.search(r'<meta charset="UTF-8"\s*/?>\n', page)
+    assert m, 'page has no <meta charset="UTF-8"> to anchor the CSP'
+    return page[:m.end()] + SECURITY_META + page[m.end():]
 
 
 def outputs(data):
@@ -4380,6 +4415,9 @@ def outputs(data):
         files['shop/index.html'] = shop_page(data)
     for s in data['statues']:
         files[f"{s['page']}/index.html"] = statue_page(s, data)
+    for rel in files:
+        if rel.endswith('.html'):
+            files[rel] = add_security_meta(files[rel])
     return files
 
 
