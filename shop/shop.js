@@ -1,5 +1,5 @@
 // Shop page. Renders GET /api/shop/products (the Worker's src/shop-catalog.js) plus a static printed-card listing
-// that links to the passport (/proof-of-walk/#your-cards). The card itself is not sold through this checkout.
+// that links to the Proof of Walk page (/proof-of-walk/#your-cards). The card itself is not sold through this checkout.
 // Copy rules (Grant): no odds, luck, win, bet, worth, value, prize, "limited edition", valuable or resale wording;
 // no statue imagery in listing images.
 (function () {
@@ -51,7 +51,7 @@
       '<div class="media dark" data-3d="card"><img class="static" src="/shop/img/printed-card.jpg" alt="Proof of Walk card back, Common, card 01 of 21" width="1152" height="864" loading="lazy"></div>' +
       '<div><h2>Physical printed card</h2>' +
       '<div class="price">$21 <small>shipped</small></div>' +
-      '<p class="desc">Order a printed copy of a card you already earned on a Proof of Walk. You choose the card from your passport.</p>' +
+      '<p class="desc">Order a printed copy of a card you already earned on a Proof of Walk. You choose the card from your Proof of Walk.</p>' +
       '<ul class="details">' +
         '<li>Cards 17–21 (Rare, Ultra rare and Legendary) print on holographic foil.</li>' +
         '<li>Cards 1–16 (Common and Uncommon) print on standard card stock, without foil.</li>' +
@@ -59,7 +59,7 @@
         '<li>Optional commemorative keepsake. Ordering doesn’t change your rank or your card.</li>' +
       '</ul>' +
       '<a class="buy" href="/proof-of-walk/#your-cards">See which cards you can print</a>' +
-      '<p class="fine">Open your Proof of Walk passport to see the cards you’ve earned and order a print from the card. Shipping is included in the $21 price.</p></div></article>';
+      '<p class="fine">Open your Proof of Walk to see the cards you’ve earned and order a print from the card. Shipping is included in the $21 price.</p></div></article>';
   }
 
   // 3D view (drag or swipe to rotate): loaded only when a picture is near the screen, and only where it can work.
@@ -88,7 +88,7 @@
   }
 
   function show(list) {
-    var empty = !list.length ? '<p class="sub">The tee isn’t listed right now. You can still order a printed card from your passport.</p>' : '';
+    var empty = !list.length ? '<p class="sub">The tee isn’t listed right now. You can still order a printed card from your Proof of Walk.</p>' : '';
     $("items").innerHTML = empty + printListing() + list.map(card).join("");
     list.forEach(function (p) { wire(document.querySelector('.item[data-id="' + p.id + '"]'), p); });
     lazy3d();

@@ -1,4 +1,4 @@
-// Satoshi Passport check-in core, shared by the home map (index.html) and every statue page (/<page>/).
+// Proof of Walk check-in core, shared by the home map (index.html) and every statue page (/<page>/).
 // Loaded as a classic script before the page's own code, so these are page-wide globals.
 // Same 150 m radius as the leaderboard server, same localStorage stamp key/format
 // ({ "<slug>": { "date": "<ISO>" } }), same /api/checkin submission and GoatCounter "checkin/<slug>" event.
@@ -163,9 +163,9 @@ async function lbSubmit(s, c) {
       return { html, pow: j.pow || null };
     }
     if (status >= 400 && status < 500) return { rejected: true, html: `🏆 ${escHtml(j.message || "The check-in wasn't accepted.")}` };
-    return { html: '<div class="lb-note">The leaderboard is unavailable right now, so this card is only in your passport on this device.</div>' };
+    return { html: '<div class="lb-note">The leaderboard is unavailable right now, so this card is only in your Proof of Walk on this device.</div>' };
   } catch (e) {
-    return { html: '<div class="lb-note">Couldn\'t reach the leaderboard, so this card is only in your passport on this device.</div>' };
+    return { html: '<div class="lb-note">Couldn\'t reach the leaderboard, so this card is only in your Proof of Walk on this device.</div>' };
   }
 }
 // Proof of Walk: the Worker adds `pow` to the check-in reply only when POW_ENABLED is on. Three ranks: Confirmed (first
@@ -254,7 +254,7 @@ function powMountReveal() {
 function lbNickPrompt() {
   const out = document.getElementById('geo-test-result');
   out.className = 'checkin-msg';
-  out.innerHTML = lbNickForm('Your leaderboard name (2–20 letters, numbers, spaces, _ or -). To show your @handle, use “Link your X” on your passport.');
+  out.innerHTML = lbNickForm('Your leaderboard name (2–20 letters, numbers, spaces, _ or -). To show your @handle, use “Link your X” on your Proof of Walk.');
   const inp = out.querySelector('input'); if (inp) inp.focus();
 }
 document.addEventListener('submit', ev => {
@@ -279,7 +279,7 @@ document.addEventListener('click', ev => {
 const CHECKIN_NO_GEO = "Your browser can't share its location, so check-in isn't available here.";
 function checkinOkHtml(s, saved, n, total) {
   return saved
-    ? `🗺️ Card collected! The ${s.city || s.name} card is in your passport. That's ${n} of ${total}.`
+    ? `🗺️ Card collected! The ${s.city || s.name} card is in your Proof of Walk. That's ${n} of ${total}.`
     : `🟠 You're here, but this browser won't let us save the card (private mode?).`;
 }
 function checkinTooFarHtml(s, d, accuracy) {
@@ -303,15 +303,15 @@ function checkinTooFarHtml(s, d, accuracy) {
     const show = (cls, html) => { out.className = `checkin-msg ${cls}`; out.innerHTML = html; out.hidden = false; };
     function shareText(p) {
       const what = /^Satoshi Statue /.test(s.label || '') ? `Satoshi in ${s.city}` : `the ${s.name} in ${s.city}`;
-      return ciXTags(`I found ${what} 🟠 ${visitedCount(p)}/${checkable.length} cards in my Satoshi Passport @satoshistatue21`, s);
+      return ciXTags(`I found ${what} 🟠 ${visitedCount(p)}/${checkable.length} cards in my Proof of Walk @satoshistatue21`, s);
     }
     function shareRow(p) {
       const url = d.url;
-      const more = `<div class="ci-share"><a class="btn" href="/?s=${s.page}">📤 Share card on the map</a><a class="btn" href="/#passport">🛂 My passport</a></div>`;
+      const more = `<div class="ci-share"><a class="btn" href="/?s=${s.page}">📤 Share card on the map</a><a class="btn" href="/#proof-of-walk">👣 My Proof of Walk</a></div>`;
       // share.js (every statue page): share sheet + X with the check-in line. Older cached pages keep the X-only row.
       if (window.SSShare && d.shareName) return window.SSShare.row(ciXTags(`I just checked in at ${d.shareName} ⚡`, s), url, 'Share your check-in') + more;
       const x = `https://x.com/intent/post?text=${encodeURIComponent(shareText(p))}&url=${encodeURIComponent(url)}`;
-      return `<div class="ci-share"><a class="btn" href="${x}" target="_blank" rel="noopener noreferrer">Share on X</a><a class="btn" href="/?s=${s.page}">📤 Share card on the map</a><a class="btn" href="/#passport">🛂 My passport</a></div>`;
+      return `<div class="ci-share"><a class="btn" href="${x}" target="_blank" rel="noopener noreferrer">Share on X</a><a class="btn" href="/?s=${s.page}">📤 Share card on the map</a><a class="btn" href="/#proof-of-walk">👣 My Proof of Walk</a></div>`;
     }
     function collected(p) {
       btn.hidden = true;
@@ -321,7 +321,7 @@ function checkinTooFarHtml(s, d, accuracy) {
       const note = box.querySelector('.ci-note');
       const what = box.querySelector('[data-ci-what]');
       if (what) what.hidden = true;
-      if (note) note.innerHTML = 'Saved in your Satoshi Passport. <a href="/#passport">My passport</a> · <a href="/leaderboard/">Leaderboard</a>';
+      if (note) note.innerHTML = 'Saved in your Proof of Walk. <a href="/#proof-of-walk">My Proof of Walk</a> · <a href="/leaderboard/">Leaderboard</a>';
       box.classList.add('done');
     }
     function bumpCount() {

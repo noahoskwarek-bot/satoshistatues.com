@@ -323,7 +323,7 @@
     c.fillStyle = '#fff'; var t1 = d.ranks[k].label; fit(c, t1, 600, 64, 800, 'PCInter', 36); c.fillText(t1, 546, 228);
     var t2 = 'at ' + st.og_place; fit(c, t2, 600, 40, 800, 'PCInter', 26); c.fillStyle = '#f2cc60'; c.fillText(t2, 548, 284);
     c.fillStyle = '#e6edf3'; f(c, 500, 30, 'PCInter'); wrap(c, 'A real walk to a real statue, verified by GPS.', 590).forEach(function (l, i) { c.fillText(l, 548, 352 + i * 40); });
-    c.fillStyle = '#c9d1d9'; f(c, 500, 26, 'PCInter'); wrap(c, 'Start your Proof of Walk passport. Free, no sign-up.', 590).forEach(function (l, i) { c.fillText(l, 548, 446 + i * 36); });
+    c.fillStyle = '#c9d1d9'; f(c, 500, 26, 'PCInter'); wrap(c, 'Start your Proof of Walk. Free, no sign-up.', 590).forEach(function (l, i) { c.fillText(l, 548, 446 + i * 36); });
     c.fillStyle = ORANGE; f(c, 800, 34, 'PCInter'); c.fillText('satoshistatues.com', 548, 570);
     return canvas;
   }
@@ -431,7 +431,7 @@
   function stampDevice() { try { return localStorage.getItem('satoshiDevice.v1') || ''; } catch (e) { return ''; } }
   function stampHandle(btn, card, el) {
     var dev = stampDevice(), api = window.SS_API || '', msg = function (t) { var m = el.querySelector('.pc-xmsg'); if (m) m.textContent = t; };
-    if (!dev || !window.fetch) { msg('Couldn’t open X here. Try from your passport page.'); return; }
+    if (!dev || !window.fetch) { msg('Couldn’t open X here. Try from your Proof of Walk page.'); return; }
     var label = btn.innerHTML; btn.disabled = true; btn.textContent = 'Opening X…'; msg('');
     try { sessionStorage.setItem(STAMP_KEY, JSON.stringify({ slug: card.slug, from: location.pathname, at: Date.now() })); sessionStorage.setItem(XMODE, 'link'); } catch (e) {}
     fetch(api + '/api/x/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device_id: dev }) })

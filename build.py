@@ -835,10 +835,10 @@ def home_ld(data):
         'mainEntity': [
             {'@type': 'Question', 'name': 'How many Satoshi statues are there?',
              'acceptedAnswer': {'@type': 'Answer', 'text':
-                 f"satoshistatues.com tracks {len(st)} Satoshi Nakamoto statues and Bitcoin monuments: {len(installed)} on the Satoshi Passport and "
+                 f"satoshistatues.com tracks {len(st)} Satoshi Nakamoto statues and Bitcoin monuments: {len(installed)} on Proof of Walk and "
                  f"{len(planned)} planned: " + ', '.join(f"Valentina Picozzi’s {s['city']} statue, unveiled {s['unveiled']} and awaiting a permanent public site" for s in planned) +
-                 (f", plus {len(unlisted)} unveiled but not on the passport yet: " + ', '.join(f"the {s['label']}, unveiled {s['unveiled']} (public visiting hours not published yet)" for s in unlisted) if unlisted else '') + ". "
-                 f"{len(s21)} of the 21 statues in Valentina Picozzi’s “21 Nodes” series are on the passport so far."}},
+                 (f", plus {len(unlisted)} unveiled but not on Proof of Walk yet: " + ', '.join(f"the {s['label']}, unveiled {s['unveiled']} (public visiting hours not published yet)" for s in unlisted) if unlisted else '') + ". "
+                 f"{len(s21)} of the 21 statues in Valentina Picozzi’s “21 Nodes” series are on Proof of Walk so far."}},
             {'@type': 'Question', 'name': 'Where is the newest Satoshi statue?',
              'acceptedAnswer': {'@type': 'Answer', 'text':
                  f"The newest installed statue is in {newest['city']}, {newest['country']}, at {newest['place']}. "
@@ -1013,7 +1013,7 @@ def header_html(extra_actions='', home=False):
         )
         if not extra_actions:
             extra_actions = (
-                '<button class="passport-btn" id="passport-btn" type="button" onclick="openPassport()">🛂 Passport</button>'
+                '<button class="passport-btn" id="passport-btn" type="button" onclick="openPassport()">👣 My Proof of Walk</button>'
                 '<span class="ss-desktop-action"><button class="reset-btn" type="button" onclick="resetMap()">Reset Map</button></span>'
                 '<span class="ss-desktop-action"><button class="tip-btn tip-primary tip-toggle" id="tip-toggle" type="button" aria-controls="tip-box" onclick="showTip()">₿ Tip</button></span>'
             )
@@ -1442,9 +1442,9 @@ CHECKIN_CSS = ('.checkin-box{background:#161b22;border:1px solid #30363d;border-
 def ci_what(kind):
     # "Proof of Walk card" links to the cards page (Noah, 2026-11-03). The strings are HTML: our own constants only.
     card = '<a class="ci-cards" href="/proof-of-walk/cards/">Proof of Walk card</a>' if POW_ON else 'card'
-    return {'pay': f'Check in to get your {card}, add this statue to your passport and claim free sats with a Lightning address while the giveaway lasts. No sign-up needed.',
-            'free': f'Check in to get your {card} and add this statue to your passport. No sign-up needed.',
-            'near': f'Check in at the nearest statue to get its {card} and add it to your passport. No sign-up needed.',
+    return {'pay': f'Check in to get your {card}, add this statue to your Proof of Walk and claim free sats with a Lightning address while the giveaway lasts. No sign-up needed.',
+            'free': f'Check in to get your {card} and add this statue to your Proof of Walk. No sign-up needed.',
+            'near': f'Check in at the nearest statue to get its {card} and add it to your Proof of Walk. No sign-up needed.',
             'near_pay': ' At giveaway statues you can also claim free sats.'}[kind]
 
 
@@ -2026,7 +2026,7 @@ LB_JS = r"""<script>
         box.innerHTML = (m.rank ? 'You are <strong>#' + m.rank + '</strong> with <strong>' + m.gps + '</strong> GPS-verified card' + (m.gps === 1 ? '' : 's') +
           pill(m.pow) + tierPill(m.top_tier) + '. ' + (m.pow && m.pow.genesis && !m.pow.order ? 'Collect 1 more card to reach Full Node. ' : '') : 'No cards on the leaderboard yet. ') +
           'Your name: <strong>' + nameHtml(m) + '</strong>' +
-          (m.x ? '<p class="lb-meta" style="margin-top:6px">Linked to X. Manage it on <a href="/proof-of-walk/#xlink">your passport</a>.</p>'
+          (m.x ? '<p class="lb-meta" style="margin-top:6px">Linked to X. Manage it on <a href="/proof-of-walk/#xlink">your Proof of Walk</a>.</p>'
             : (m.name_released ? '<p class="x-note">Your old name <strong>' + esc(m.name_released) + '</strong> now belongs to the owner of that X account, who linked it. Pick a new nickname, or link your X.</p>' : '') +
               (m.name_unverified ? '<p class="x-note">Your name isn’t checked with X, so it shows as “unverified”. <a href="/proof-of-walk/#xlink">Link your X</a> to show it with a check.</p>' : '') +
               '<form class="lb-nick" id="lb-nick"><input name="nick" maxlength="20" aria-label="Nickname" placeholder="Nickname" value="' + esc(m.nickname || '') + '"><button type="submit">Save name</button></form><div class="lb-msg" id="lb-msg" aria-live="polite"></div>' +
@@ -2051,8 +2051,8 @@ LB_JS = r"""<script>
 
 def leaderboard_page(data):
     n = sum(1 for s in data['statues'] if s['status'] in CHECKABLE)
-    title = 'Satoshi Passport Leaderboard – Who Has Visited the Most Satoshi Statues?'
-    desc = (f'Leaderboard of visitors who checked in at Satoshi Nakamoto statues with the Satoshi Passport: '
+    title = 'Proof of Walk Leaderboard – Who Has Visited the Most Satoshi Statues?'
+    desc = (f'Leaderboard of visitors who checked in at Satoshi Nakamoto statues with Proof of Walk: '
             f'GPS-checked cards from {n} statues, plus recent check-ins.')
     canonical = SITE + '/leaderboard/'
     lds = ld(breadcrumb_ld([('Map', SITE + '/'), ('Leaderboard', canonical)]))
@@ -2060,7 +2060,7 @@ def leaderboard_page(data):
     out = out.replace('</style>', LB_CSS + '</style>', 1)
     out += f"""  <main>
     <div class="crumbs"><a href="/">Map</a> › Leaderboard</div>
-    <h1>🏆 Satoshi Passport Leaderboard</h1>
+    <h1>🏆 Proof of Walk Leaderboard</h1>
     <p class="sub">Who has collected the most cards from the {n} installed Satoshi statues? <span id="lb-total"></span></p>{pow_lb_link(data) if POW_ON else ''}
     <div class="lb-me" id="lb-me" aria-live="polite">Loading…</div>
     <noscript><p class="note">The leaderboard needs JavaScript.</p></noscript>
@@ -2232,6 +2232,14 @@ POW_CSS = CARD_GRID_CSS + (
     '.pow-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 6px}'
     '.pow-tabs button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid #30363d;background:#21262d;color:#e6edf3;font:600 .84rem inherit;font-family:inherit;cursor:pointer}'
     '.pow-tabs button[aria-selected=true]{background:#f7931a;color:#0d1117;border-color:#f7931a}'
+    # Proof of Walk hub: "N of M statues visited" progress at the top of /proof-of-walk/ (pow-merge preview)
+    '.pow-hero{background:#161b22;border:1px solid #30363d;border-left:3px solid #f7931a;border-radius:10px;padding:14px;margin:14px 0;text-align:center}'
+    '.pow-hero-n{font-size:2.6rem;font-weight:800;line-height:1;color:#e6edf3;letter-spacing:-.02em}.pow-hero-of{font-size:1.4rem;color:#8b949e;font-weight:700;margin-left:6px}'
+    '.pow-hero-l{color:#8b949e;font-size:.9rem;margin:6px 0 10px}'
+    '.pow-bar{height:10px;background:#21262d;border-radius:5px;overflow:hidden;max-width:420px;margin:0 auto}'
+    '.pow-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f7931a,#ffb347);transition:width .4s}'
+    '.pow-hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}'
+    '.pow-hero-cta .btn{font-size:.9rem}'
 )
 
 
@@ -2286,6 +2294,19 @@ POW_JS = r"""<script src="/share.js"></script>
   var post = function (p, b) { return fetch(A + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { return r.json(); }); };
   var getj = function (p) { return fetch(A + p).then(function (r) { return r.json(); }); };
   var MAP = JSON.parse(document.body.getAttribute('data-pow-map') || '[]');
+  // Hub progress "N of M statues visited" (same count the home page shows): this browser's saved check-ins, or the
+  // Worker's count once /api/pow/me answers, whichever is higher. localStorage key and API fields are unchanged.
+  function heroUpdate(me) {
+    var bar = $('pow-hero-bar'); if (!bar) return;
+    var local = {}; try { local = JSON.parse(get('satoshiPassport.v1')) || {}; } catch (e) {}
+    var n = MAP.filter(function (m) { return local[m.slug] && local[m.slug].date; }).length;
+    if (me && me.distinct_stamps > n) n = Math.min(me.distinct_stamps, MAP.length);
+    var t = MAP.length;
+    $('pow-hero-n').textContent = n; $('pow-hero-total').textContent = t;
+    $('pow-hero-l').textContent = t && n === t ? '🏆 Every statue visited. Full set!' : n === 0 ? 'statues visited · ' + t + ' to find' : 'statues visited · ' + (t - n) + ' to go';
+    bar.style.width = (t ? 100 * n / t : 0) + '%';
+  }
+  heroUpdate(null);
   var off = function (el) { if (el) el.innerHTML = '<p class="pow-sub">Proof of Walk isn’t switched on yet.</p>'; };
   if (!A || !window.fetch) { off($('pow-me')); off($('pow-list')); off($('pow-roll')); return; }
   function pips(me) {
@@ -2317,7 +2338,7 @@ POW_JS = r"""<script src="/share.js"></script>
     return '🗺️ <strong>Cards collected: ' + p + ' of ' + gN + ' to Genesis</strong>' + (n > p ? ' · ' + n + ' cards in all' : '') + '<br><span class="pow-fine">Any ' + gN + ' of the original 10 statues</span>';
   }
   function gridHtml(me) {
-    return '<ul class="cg-grid" aria-label="Your Satoshi Passport cards">' + MAP.map(function (m) {
+    return '<ul class="cg-grid" aria-label="Your Proof of Walk cards">' + MAP.map(function (m) {
       var c = me ? cardFor(me, m.slug) : null, page = m.page || m.slug, nm = esc(m.short || m.name);
       var art = '<span class="cg-art" style="background-image:url(/img/cards/art/thumb/' + esc(page) + '.jpg)"></span>';
       if (!c) return '<li><button class="cg-tile locked" type="button" data-cg-locked="' + esc(page) + '" aria-label="' + esc(m.name) + ': not collected yet">' + art +
@@ -2343,11 +2364,12 @@ POW_JS = r"""<script src="/share.js"></script>
   }
   function renderMe(me) {
     var el = $('pow-me'); if (!el) return;
+    heroUpdate(me);
     var gN = me.genesis_at || 3;
-    var h = '<div class="pow-sub">Your Satoshi Passport rank' + (me.x ? ' · <strong>@' + esc(me.x.username) + '</strong>' + XV : me.nickname ? ' · <strong>' + esc(me.nickname) + '</strong>' + (me.nick_unverified ? '<span class="xu">unverified</span>' : '') : '') + '</div>' +
-      (me.moved_away && !me.stamps ? '<div class="pow-rank" id="pow-moved">Your passport moved to another device</div>' +
+    var h = '<div class="pow-sub">Your Proof of Walk rank' + (me.x ? ' · <strong>@' + esc(me.x.username) + '</strong>' + XV : me.nickname ? ' · <strong>' + esc(me.nickname) + '</strong>' + (me.nick_unverified ? '<span class="xu">unverified</span>' : '') : '') + '</div>' +
+      (me.moved_away && !me.stamps ? '<div class="pow-rank" id="pow-moved">Your Proof of Walk moved to another device</div>' +
         '<p class="pow-fine">On ' + esc(fmtDay(me.moved_away)) + ' it was moved to another phone or browser by signing in with X. To bring it back here, tap “Lost your phone?” below and sign in with the same X account. ' +
-        'Or check in at a statue to start a new passport on this device.</p>'
+        'Or check in at a statue to start a new Proof of Walk on this device.</p>'
       : '<div class="pow-rank">' + esc(me.rank.label || 'No rank yet') + '</div>');
     if (me.order) h += '<div class="pow-genesis">⚡ <strong>Full Node</strong> · since ' + esc((me.order_since || '').slice(0, 10)) +
       '<br><span class="pow-fine">' + me.distinct_stamps + ' cards collected</span></div>';
@@ -2355,16 +2377,16 @@ POW_JS = r"""<script src="/share.js"></script>
       (!me.order ? '<br><span class="pow-fine">Collect ' + (me.order_needed || 1) + ' more card' + ((me.order_needed || 1) === 1 ? '' : 's') + ', at any statue on the map, to reach Full Node.</span>' : '') + '</div>';
     var card = cardOf(me), combo = comboCards(me);
     // passport-cards preview: the card grid replaces the Genesis pips and the per-rank "Your cards" tabs.
-    h += '<h3 class="pow-cards-h">Your passport cards</h3><p class="cg-line">' + cardsLine(me) + '</p>' + gridHtml(me);
+    h += '<h3 class="pow-cards-h">Your Proof of Walk cards</h3><p class="cg-line">' + cardsLine(me) + '</p>' + gridHtml(me);
     h += xBox(me);
-    h += '<form class="pow-form" id="pow-form"><label for="pow-nick">Passport nickname (shown on the leaderboard' + (me.x ? ' if you unlink X' : '') + ')</label>' +
+    h += '<form class="pow-form" id="pow-form"><label for="pow-nick">Your nickname (shown on the leaderboard' + (me.x ? ' if you unlink X' : '') + ')</label>' +
       '<input id="pow-nick" name="nick" maxlength="20" autocomplete="nickname" placeholder="Nickname" value="' + esc(me.nickname || get(NICK) || '') + '">' +
       '<button type="submit">Save</button><div class="lb-msg" id="pow-msg" aria-live="polite"></div></form>';
     el.innerHTML = h;
     wireGrid(el, me); wireX(me); renderRecover(me);
     $('pow-form').addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var body = { device_id: dev, nickname: $('pow-nick').value };   // no Lightning address: the passport never stores one
+      var body = { device_id: dev, nickname: $('pow-nick').value };   // no Lightning address: Proof of Walk never stores one
       post('/api/pow/profile', body).then(function (j) {
         if (j.ok) { set(NICK, j.me.nickname || ''); renderMe(j.me); $('pow-msg').textContent = 'Saved.'; loadList(); }
         else $('pow-msg').textContent = j.message || 'Couldn’t save that.';
@@ -2377,12 +2399,12 @@ POW_JS = r"""<script src="/share.js"></script>
   // keeps no X login. Coming back from X: ?xt=<one-time token> is confirmed from this device (POST /api/x/finish).
   var xNote = '', xNoteOk = true;
   // xrecover: X is the only way to move a passport. No password, no recovery code, no Lightning address.
-  var XHOME = '<p class="pow-fine pow-home" id="pow-home"><strong>Your passport lives on this device. No password.</strong> ';
+  var XHOME = '<p class="pow-fine pow-home" id="pow-home"><strong>Your Proof of Walk lives on this device. No password.</strong> ';
   function xBox(me) {
     var note = xNote ? '<div class="lb-msg" id="x-msg" aria-live="polite" style="color:' + (xNoteOk ? '#3fb950' : '#e3b341') + '">' + xNote + '</div>' : '<div class="lb-msg" id="x-msg" aria-live="polite"></div>';
     if (me.x) return '<div class="xlink on" id="xlink">✅ Verified: <strong>@' + esc(me.x.username) + '</strong>' + XV + ' <span class="pow-fine">· linked ' + esc(fmtDay(me.x.linked_at)) + '</span>' +
       '<p class="pow-fine">Your cards, card pages and the leaderboards show this handle with a blue ✓ Verified. It means you signed in with this X account; it isn’t X’s own verification badge.</p>' +
-      XHOME + 'New phone? Open this page there, tap “Lost your phone?” and sign in as @' + esc(me.x.username) + '. Your passport moves over and leaves this device.</p>' +
+      XHOME + 'New phone? Open this page there, tap “Lost your phone?” and sign in as @' + esc(me.x.username) + '. Your Proof of Walk moves over and leaves this device.</p>' +
       '<button class="pow-ghost" type="button" id="x-relink">Refresh handle</button> <button class="pow-ghost" type="button" id="x-unlink">Unlink X</button>' + note + '</div>';
     return '<div class="xlink" id="xlink">' +
       (me.name_released ? '<p class="x-note">Your old name <strong>' + esc(me.name_released) + '</strong> now belongs to the owner of that X account, who linked it, so it was removed. Pick a new nickname below, or link your X.</p>' : '') +
@@ -2430,14 +2452,14 @@ POW_JS = r"""<script src="/share.js"></script>
       xNoteOk = !!j.ok;
       if (j.ok && j.needs_confirm) { xPending = { body: body, j: j }; xNote = ''; return; }
       xPending = null;
-      if (j.ok && j.cancelled) { xNote = 'Nothing was moved. Your passport stays where it was.'; xNoteOk = true; return; }
+      if (j.ok && j.cancelled) { xNote = 'Nothing was moved. Your Proof of Walk stays where it was.'; xNoteOk = true; return; }
       if (j.ok && j.restored) {
         // the passport moved here: mirror its cards into this browser's local passport (same as the home map's)
         var p = {}; try { p = JSON.parse(get('satoshiPassport.v1')) || {}; } catch (e) {}
         ((j.me && j.me.stamped) || []).forEach(function (s) { if (!p[s.slug]) p[s.slug] = { date: s.at }; });
         set('satoshiPassport.v1', JSON.stringify(p)); set('satoshiClaimed.v1', '1'); if (j.me && j.me.nickname) set(NICK, j.me.nickname);
         var n = (j.me && j.me.stamps) || 0;
-        xNote = '✅ Passport restored: you now have ' + n + ' card' + (n === 1 ? '' : 's') + ' on this device. Signed in as @' + esc(j.x.username) + '. Your other device no longer has it.';
+        xNote = '✅ Proof of Walk restored: you now have ' + n + ' card' + (n === 1 ? '' : 's') + ' on this device. Signed in as @' + esc(j.x.username) + '. Your other device no longer has it.';
       } else xNote = j.ok ? '✅ Verified: @' + esc(j.x.username) + '.' : esc(j.message || 'Couldn’t link X. Please try again.');
     }).catch(function () { xNoteOk = false; xNote = 'Couldn’t reach the server.'; });
   }
@@ -2445,12 +2467,12 @@ POW_JS = r"""<script src="/share.js"></script>
   function showConfirm() {
     var el = $('pow-me'); if (!el || !xPending) return;
     var j = xPending.j, h = '<div class="xlink x-confirm" id="x-confirm" role="alertdialog" aria-labelledby="x-confirm-h">' +
-      '<p id="x-confirm-h"><strong>This moves your passport to this device. Your other device will lose it.</strong></p>' +
-      '<p class="pow-fine">The passport linked to @' + esc(j.x.username) + ' has ' + cardsN(j.passport_cards) + '.</p>';
-    if (j.here_cards) h += '<p class="pow-fine"><strong>This device already has ' + cardsN(j.here_cards) + ' of its own.</strong> They will be merged into the restored passport, so you keep all of them: ' +
-      'after the move this device has ' + cardsN(j.after_cards) + '.' + (j.shared_cards ? ' ' + (j.shared_cards === 1 ? '1 statue is on both; for it, the restored passport’s card is kept.' : j.shared_cards + ' statues are on both; for those, the restored passport’s cards are kept.') : '') + '</p>';
-    if (j.nickname_replaced) h += '<p class="pow-fine">Your passport’s nickname “' + esc(j.nickname_kept) + '” replaces “' + esc(j.nickname_replaced) + '” on this device.</p>';
-    h += '<button class="x-btn" type="button" id="x-confirm-yes">Move my passport here</button> <button class="pow-ghost" type="button" id="x-confirm-no">Cancel</button>' +
+      '<p id="x-confirm-h"><strong>This moves your Proof of Walk to this device. Your other device will lose it.</strong></p>' +
+      '<p class="pow-fine">The Proof of Walk linked to @' + esc(j.x.username) + ' has ' + cardsN(j.passport_cards) + '.</p>';
+    if (j.here_cards) h += '<p class="pow-fine"><strong>This device already has ' + cardsN(j.here_cards) + ' of its own.</strong> They will be merged into the restored Proof of Walk, so you keep all of them: ' +
+      'after the move this device has ' + cardsN(j.after_cards) + '.' + (j.shared_cards ? ' ' + (j.shared_cards === 1 ? '1 statue is on both; for it, the restored card is kept.' : j.shared_cards + ' statues are on both; for those, the restored cards are kept.') : '') + '</p>';
+    if (j.nickname_replaced) h += '<p class="pow-fine">Your Proof of Walk’s nickname “' + esc(j.nickname_kept) + '” replaces “' + esc(j.nickname_replaced) + '” on this device.</p>';
+    h += '<button class="x-btn" type="button" id="x-confirm-yes">Move my Proof of Walk here</button> <button class="pow-ghost" type="button" id="x-confirm-no">Cancel</button>' +
       '<div class="lb-msg" id="x-confirm-msg" aria-live="polite"></div></div>';
     el.insertAdjacentHTML('afterbegin', h);
     var go = function (extra) {
@@ -2467,11 +2489,11 @@ POW_JS = r"""<script src="/share.js"></script>
   function renderRecover(me) {
     var el = $('pow-recover'); if (!el) return;
     if (me && me.x) { el.innerHTML = ''; return; }
-    el.innerHTML = '<details class="pow-recover" id="pow-lost"' + (location.hash === '#recover' ? ' open' : '') + '><summary>Lost your phone? Sign in with X to restore your passport</summary>' +
+    el.innerHTML = '<details class="pow-recover" id="pow-lost"' + (location.hash === '#recover' ? ' open' : '') + '><summary>Lost your phone? Sign in with X to restore your Proof of Walk</summary>' +
       '<p class="pow-fine">If you linked your X on your old phone, sign in with the same X account here. Your cards, rank and nickname move to this device, and the old device loses them. ' +
       'No password and no code. Nothing is paid.</p>' +
       '<button class="x-btn" type="button" id="x-restore">Sign in with X</button><div class="lb-msg" id="pow-rmsg" aria-live="polite"></div>' +
-      '<p class="pow-fine">Never linked your X? We can’t move that passport. Trouble? Email <a href="mailto:__SUPPORT__">__SUPPORT__</a></p></details>';
+      '<p class="pow-fine">Never linked your X? We can’t move that Proof of Walk. Trouble? Email <a href="mailto:__SUPPORT__">__SUPPORT__</a></p></details>';
     $('x-restore').addEventListener('click', function () {
       if (!dev) { dev = (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return b.toString(16).padStart(2, '0'); }).join('')); set(DEV, dev); }
       xStart(this, 'restore', 'pow-rmsg');
@@ -2499,7 +2521,7 @@ POW_JS = r"""<script src="/share.js"></script>
   function loadMe() {
     var el = $('pow-me'); if (!el) return;
     if (!dev) { renderRecover(null); if (xNote && $('pow-rmsg')) $('pow-rmsg').textContent = xNote; el.innerHTML = '<div class="pow-rank">No rank yet</div><p class="pow-sub">Check in at a statue (within 150 m) to collect your first card. Open a statue on the <a href="/">map</a> or its page and tap <strong>Check in here</strong>.</p>' +
-      '<h3 class="pow-cards-h">Your passport cards</h3><p class="cg-line">' + cardsLine(null) + '</p>' + gridHtml(null); wireGrid(el, null); return; }
+      '<h3 class="pow-cards-h">Your Proof of Walk cards</h3><p class="cg-line">' + cardsLine(null) + '</p>' + gridHtml(null); wireGrid(el, null); return; }
     post('/api/pow/me', { device_id: dev }).then(function (j) { if (j.ok) { renderMe(j.me); if (xPending) showConfirm(); else if (reopenPrintedCard(j.me)) {} else if (reopenStampedCard(j.me)) {} else if (location.hash === '#xlink' && $('xlink')) $('xlink').scrollIntoView({ block: 'center' }); else if (location.hash === '#your-cards') { var tc = $('your-cards'); if (tc) tc.scrollIntoView({ block: 'start' }); } } else off(el); }).catch(function () { off(el); });
   }
   function loadList() {
@@ -2545,7 +2567,7 @@ def pow_body_tag(out, data, page):
 
 def pow_page(data):
     canonical = SITE + '/proof-of-walk/'
-    title = 'Proof of Walk – Satoshi Passport Ranks'
+    title = 'Proof of Walk – Walk to Satoshi Statues, Collect Cards'
     pitch = f'Walk to Satoshi statues and collect each city’s card. Collect cards from any {pow_genesis_required(data)} of the original 10 statues to mine the Genesis Block — the early wave of Satoshi statues before the network expanded further.'
     desc = f'{pitch} Three ranks: Confirmed, Genesis Block and {ORDER_NAME}.'
     lds = ld(breadcrumb_ld([('Map', SITE + '/'), ('Proof of Walk', canonical)]))
@@ -2555,8 +2577,14 @@ def pow_page(data):
     <div class="crumbs"><a href="/">Map</a> › Proof of Walk</div>
     <h1>👣 Proof of Walk{pv}</h1>
     <p class="sub">{e(pitch)}</p>
+    <section class="pow-hero" id="pow-hero" aria-label="Your Proof of Walk progress">
+      <div class="pow-hero-n" aria-live="polite"><span id="pow-hero-n">0</span><span class="pow-hero-of">of <span id="pow-hero-total">{sum(1 for x in data['statues'] if x['status'] in CHECKABLE)}</span></span></div>
+      <div class="pow-hero-l" id="pow-hero-l">statues visited</div>
+      <div class="pow-bar" aria-hidden="true"><span id="pow-hero-bar"></span></div>
+      <div class="pow-hero-cta"><a class="btn primary" href="/">📍 Find a statue near you</a><a class="btn" href="/#proof-of-walk">Quick view on the map</a></div>
+    </section>
     <div id="your-cards"><div class="pow-card" id="pow-me" aria-live="polite">Loading…</div></div>
-    <p class="note pow-cards-link" style="font-size:.9rem">🗺️ Every statue you walk to is a card in your passport: that statue, your rank at the time, one of 21 Bitcoin quotes and a verify code.<br><a class="cards-link" href="/proof-of-walk/cards/">See the cards →</a></p>
+    <p class="note pow-cards-link" style="font-size:.9rem">🗺️ Every statue you walk to is a card in your Proof of Walk: that statue, your rank at the time, one of 21 Bitcoin quotes and a verify code.<br><a class="cards-link" href="/proof-of-walk/cards/">See the cards →</a></p>
     <div id="pow-recover"></div>
     <noscript><p class="note">Proof of Walk needs JavaScript.</p></noscript>
     <h2>Ranks</h2>
@@ -2566,7 +2594,7 @@ def pow_page(data):
     <ol class="lb-list" id="pow-list"><li class="lb-empty">Loading…</li></ol>
     <p class="note" style="margin-top:8px"><a href="/leaderboard/">See full leaderboard →</a></p>
     <h2>How it works</h2>
-    <p class="note">Tap <strong>Check in here</strong> on a statue page or the <a href="/">map</a> within 150 m. Each GPS-verified check-in is that statue’s card in your passport, one per statue. Ranks are just for fun: free, and not linked to tips or the giveaway. <a href="/privacy/">Privacy</a>.</p>
+    <p class="note">Tap <strong>Check in here</strong> on a statue page or the <a href="/">map</a> within 150 m. Each GPS-verified check-in is that statue’s card in your Proof of Walk, one per statue. Ranks are just for fun: free, and not linked to tips or the giveaway. <a href="/privacy/">Privacy</a>.</p>
     <p class="note" style="margin-top:8px"><a href="/before-you-arrive/">Before you arrive</a> — bring a phone with location on and a Lightning wallet that gives you an address ending in @…</p>
     {footer(data)}
   </main>
@@ -2604,13 +2632,13 @@ def pow_roll_page(data):
 # picks the URL from me.rank.key. No nickname or other user data ever goes in these URLs or images.
 POW_SHARE = {  # rank.key from the Worker -> (slug, emoji, title, description, image alt)
     'confirmed': ('confirmed', '👣', 'Confirmed on Proof of Walk',
-                  'I stamped my first Satoshi statue. Walk to a Satoshi statue, tap “Check in here” and get your passport stamped. No signup, no cost.',
+                  'I stamped my first Satoshi statue. Walk to a Satoshi statue, tap “Check in here” and collect that statue’s card. No signup, no cost.',
                   'Proof of Walk: Confirmed. I stamped my first Satoshi statue.'),
     'genesis': ('genesis-block', '🧱', 'I mined the Genesis Block on Proof of Walk',
-                'GENESIS_RULE. Walk to Satoshi statues around the world and get your passport stamped. No signup, no cost.',
+                'GENESIS_RULE. Walk to Satoshi statues around the world and collect each city’s card. No signup, no cost.',
                 'Proof of Walk: Genesis Block card.'),
     'order': ('grand-high-order', '⚡', 'I reached Full Node',
-                'ORDER_RULE. Walk to Satoshi statues around the world and get your passport stamped. No signup, no cost.',
+                'ORDER_RULE. Walk to Satoshi statues around the world and collect each city’s card. No signup, no cost.',
                 'Proof of Walk: Full Node card. I reached Full Node.'),
 }
 
@@ -2638,7 +2666,7 @@ def old_share_redirect_page(data, key):
     target = SITE + '/proof-of-walk/'
     url = f'{SITE}/proof-of-walk/share/{rs}/'
     title = f'{label} on Proof of Walk'
-    desc = f'{pow_rank_rule(data, key)} A real walk to a real statue, verified by GPS. Start your Proof of Walk passport.'
+    desc = f'{pow_rank_rule(data, key)} A real walk to a real statue, verified by GPS. Start your Proof of Walk.'
     img = f'{SITE}/{card_og_rank_img(rs)}'
     alt = f'Proof of Walk {label}: {pow_rank_rule(data, key)}'
     return f'''<!DOCTYPE html>
@@ -2902,7 +2930,7 @@ def card_share_url(key, s):
 def card_share_page(data, key, s):
     rs, label, _, emoji = POW_RANKS[key]
     title = f'{label} at {card_phrase(s)}'
-    desc = 'A real walk to a real statue, verified by GPS. Start your Proof of Walk passport.'
+    desc = 'A real walk to a real statue, verified by GPS. Start your Proof of Walk.'
     url, img = card_share_url(key, s), f'{SITE}/{card_og_img(rs, s["page"])}'
     alt = f'Proof of Walk {label} card for {s["label"]}, {s["city"]}, {s["country"]}: a city scene with the rank badge and a GPS-verified seal.'
     out = head(title, desc, url, img, 1200, 630, alt, '')
@@ -2921,7 +2949,7 @@ def card_share_page(data, key, s):
     <p class="sub">at {e(s['label'])} · {e(s['city'])}, {e(s['country'])}</p>
     <img class="cs-hero" src="/{card_og_img(rs, s['page'])}" width="1200" height="630" alt="{e(alt)}" />
     <p class="note">Someone walked to {e(card_phrase(s))} and earned <strong>{e(label)}</strong> on Proof of Walk: {e(rule)}. Every check-in is checked by GPS on the spot.</p>
-    <div class="cs-go"><a class="btn primary" href="/">📍 Find a statue near you</a><a class="btn" href="/proof-of-walk/">👣 Start your passport</a></div>
+    <div class="cs-go"><a class="btn primary" href="/">📍 Find a statue near you</a><a class="btn" href="/proof-of-walk/">👣 Start your Proof of Walk</a></div>
     <h2>How it works</h2>
     <ol class="cs-steps">
       <li>Walk to any Satoshi statue on the <a href="/">map</a>.</li>
@@ -3053,7 +3081,7 @@ def pow_cards_page(data):
     <div class="crumbs"><a href="/">Map</a> › <a href="/proof-of-walk/">Proof of Walk</a> › Cards</div>
     <h1>🗺️ Proof of Walk cards</h1>
     <p class="sub">Your statue, your rank, your quote.</p>
-    <p class="note">Every statue you walk to is a card in your passport, and the check-in that earns a rank becomes that rank’s card. The front shows the Satoshi statue you walked to, your rank and a GPS-verified seal with the date. The back carries one of <strong>21 Bitcoin quotes</strong>, the details of your check-in and a code anyone can scan to verify it.</p>
+    <p class="note">Every statue you walk to is a card in your Proof of Walk, and the check-in that earns a rank becomes that rank’s card. The front shows the Satoshi statue you walked to, your rank and a GPS-verified seal with the date. The back carries one of <strong>21 Bitcoin quotes</strong>, the details of your check-in and a code anyone can scan to verify it.</p>
     <div class="duo">
       <figure><img src="/img/cards/sample-front.{CARD_OG_VER}.jpg" width="600" height="840" alt="Sample card front: LUGANO, Lugano, Switzerland, a lakeside scene with a hooded walker, the Genesis Block badge and the GPS verified seal, checked in 31 Oct 2026"><figcaption><strong>Front.</strong> The statue whose check-in earned the rank, the rank badge, the GPS-verified seal and the check-in date.</figcaption></figure>
       <figure><img src="/img/cards/sample-back.{CARD_OG_VER}.jpg" width="600" height="840" alt="Sample card back: the quote Not your keys, not your coins, card 01 of 21 Common, the GPS-verified check-in box with a verify code, and a QR code"><figcaption><strong>Back.</strong> Your quote and its card number, the GPS-verified check-in (statue, local date and time) and the verify code with its QR.</figcaption></figure>
@@ -3065,7 +3093,7 @@ def pow_cards_page(data):
       <li class="rank" style="grid-template-columns:1fr"><div><span class="step">Rank 2</span><h3>🧱 Genesis Block ✓</h3><p>Collect cards from any {g} of the original 10 statues. Your card shows the statue that completed it.</p></div></li>
       <li class="rank" style="grid-template-columns:1fr"><div><span class="step">Rank 3</span><h3>⚡ Full Node ✓</h3><p>You've verified the network on foot. The Genesis Block plus {o} more statue{'' if o == 1 else 's'}, anywhere on the map. Your card shows the statue that got you there.</p></div></li>
     </ol>
-    <p class="note" style="margin-top:10px">Every GPS-verified check-in is a card in your passport, one per statue: that statue, your rank at the time, a quote and its own verify code. The check-in that earns a rank is that rank’s card, and each rank is earned at a different statue. Once you have a card, it’s yours and it never changes.</p>
+    <p class="note" style="margin-top:10px">Every GPS-verified check-in is a card in your Proof of Walk, one per statue: that statue, your rank at the time, a quote and its own verify code. The check-in that earns a rank is that rank’s card, and each rank is earned at a different statue. Once you have a card, it’s yours and it never changes.</p>
 
     <h2>21 quotes and how rare they are</h2>
     <p class="note" style="margin-bottom:10px">Your quote is picked when you collect the card. The frame and shine show its tier.</p>
@@ -3096,7 +3124,7 @@ def pow_cards_page(data):
     <p class="note">Every card has a verify code like <strong>PW-7K3Q-9QX2</strong> and a QR code. Scan it, or type it on the <a href="/v/">verify page</a>: it shows only the statue, the date and the rank. No name, no exact time, no location.</p>
 
     <h2>Show yours off</h2>
-    <p class="note">After you check in, tap <strong>Share</strong> under your card to post it, or save the image. You can also open your passport later, tap the card and share it there. The link goes to a page for the exact card you collected — the statue, the rank at that check-in, the card number and rarity. Cards that don’t yet have a verify code still use the statue-and-rank page, for example
+    <p class="note">After you check in, tap <strong>Share</strong> under your card to post it, or save the image. You can also open your Proof of Walk later, tap the card and share it there. The link goes to a page for the exact card you collected — the statue, the rank at that check-in, the card number and rarity. Cards that don’t yet have a verify code still use the statue-and-rank page, for example
       {', '.join(f'<a href="/proof-of-walk/share/genesis-block/{s["page"]}/">Genesis Block at {e(s["city"])}</a>' for s in ex)}.</p>
     <p class="note">From your card on the <a href="/proof-of-walk/">Proof of Walk</a> page you can order one commemorative print of a card you already earned, $21 shipped worldwide. Cards 17–21 (Rare, Ultra rare and Legendary) print on holographic foil; cards 1–16 (Common and Uncommon) print on standard card stock without foil. One physical print per earned card.</p>
     <div class="actions"><a class="btn primary" href="/proof-of-walk/">👣 Proof of Walk</a><a class="btn" href="/leaderboard/">🏆 Leaderboard</a><a class="btn" href="/">🗺️ Find a statue</a></div>
@@ -3120,22 +3148,22 @@ def pow_privacy_html(data):
 
 
 # xrecover privacy bullets: Grant's exact text (2026-11-02). Do not reword without Grant.
-PRIVACY_PASSPORT_BULLET = "Your passport lives on this device. There's no password and no recovery code, and we don't ask for or keep a Lightning address for your passport. To move your passport to a new phone, <strong>link your X</strong> (below), then on the new phone tap “Lost your phone?” and sign in with the same X account. Your cards, rank and nickname move to the new device, and the old device no longer has them. When your passport moves, we keep a hashed ID of the old device and the time of the move for 30 days, so that device can tell you your passport moved. Anyone who can sign in to your X account can move your passport this way, so keep your X account secure. If you haven't linked X, your passport can't be restored after you clear your browser data or lose your phone. Restores are counted per network and per X account (as salted hashes, kept 1 day)."
+PRIVACY_PASSPORT_BULLET = "Your Proof of Walk lives on this device. There's no password and no recovery code, and we don't ask for or keep a Lightning address for your Proof of Walk. To move your Proof of Walk to a new phone, <strong>link your X</strong> (below), then on the new phone tap “Lost your phone?” and sign in with the same X account. Your cards, rank and nickname move to the new device, and the old device no longer has them. When your Proof of Walk moves, we keep a hashed ID of the old device and the time of the move for 30 days, so that device can tell you your Proof of Walk moved. Anyone who can sign in to your X account can move your Proof of Walk this way, so keep your X account secure. If you haven't linked X, your Proof of Walk can't be restored after you clear your browser data or lose your phone. Restores are counted per network and per X account (as salted hashes, kept 1 day)."
 PRIVACY_CLAIM_BULLET = "If you claim the giveaway, the <strong>Lightning address</strong> you enter is used once, to send that payout, and is <strong>not stored</strong>: not in our database, not in our logs, and not in a shortened or masked form. To send the payout, it goes to the wallet service behind your address and to our Lightning payment provider (see below). We keep the statue, the amount, the payout status, the time and a salted hash of the address, so each address can be used only once per statue, as our Terms and Official Rules say. The hash isn't your address and is never shown; we use it only to check for repeat claims, and we delete these hashes when the giveaway ends. Lightning addresses stored from earlier claims were deleted on 2026-11-02."
 
 # "Link your X" privacy text (PREVIEW, Noah 2026-11-01 11:04 AM ET via Matt). For Grant's (legal) review before go-live.
 X_PRIVACY_HTML = (
     '\n      <li><strong>Link your X (optional).</strong> Linking is optional, and you can undo it at any time by unlinking. '
     'If you tap “Link your X”, you sign in on X’s own page. Signing in happens on X, and X’s own privacy policy applies there. '
-    'X then tells us your X user ID and @handle. We store only those two and the date you linked them, with your passport. '
+    'X then tells us your X user ID and @handle. We store only those two and the date you linked them, with your Proof of Walk. '
     'We ask X only for permission to read your profile (“users.read” and “tweet.read”, which X requires for reading your handle). '
     'We never post, like, follow or send messages for you, and we don’t keep your X login: the one-time access key X gives us is used once to read your handle, '
     'then we ask X to cancel it, and it is never saved.</li>'
     '\n      <li>An unfinished X sign-in expires after 10 minutes and is deleted within 20 minutes.</li>'
     '\n      <li>Once linked, your @handle is shown publicly with a blue ✓ “Verified” on your cards (including saved, shared and printed card images), your card pages, '
     'the verify page for your cards, the leaderboards and the Full Node page. “Verified” means you signed in with that X account; it is not X’s own verification badge. '
-    'One X account can be linked to one passport at a time; signing in with it on another device moves your whole passport there. If your handle changes on X, tap “Refresh handle”.</li>'
-    '\n      <li>To unlink, tap <strong>Unlink X</strong> on your <a href="/proof-of-walk/#xlink">passport</a>, or email us (below). '
+    'One X account can be linked to one Proof of Walk at a time; signing in with it on another device moves your whole Proof of Walk there. If your handle changes on X, tap “Refresh handle”.</li>'
+    '\n      <li>To unlink, tap <strong>Unlink X</strong> on your <a href="/proof-of-walk/#xlink">Proof of Walk</a>, or email us (below). '
     'Unlinking deletes your X user ID, handle and link date from our server, along with any unfinished sign-in. '
     'Your cards stay; the handle and ✓ are removed from them and from your card pages, the verify page and the leaderboards. '
     'Card images you already saved, shared or printed can’t be changed, and apps or sites where you shared a card link may show their own saved preview for a while. '
@@ -3169,7 +3197,7 @@ def before_you_arrive_page(data):
     <h2>At the statue</h2>
     <ol class="src" style="font-size:.95rem;color:#e6edf3;padding-left:22px">
       <li>Open the statue page on satoshistatues.com and tap 📍 Check in here (stay within about 150 m, location allowed).</li>
-      <li>You’ll get that city’s card in your passport.</li>
+      <li>You’ll get that city’s card in your Proof of Walk.</li>
       <li>If this statue pays free sats, enter your Lightning address, confirm you’re 18+, and tap claim. You’ve got a short window, so do it before you walk away.</li>
       <li>You should see a confirmation that free sats are on the way to your address. Open your wallet: the balance ticks up, usually within a few seconds.</li>
     </ol>
@@ -3188,26 +3216,26 @@ def before_you_arrive_page(data):
 def privacy_page(data):
     c = data.get('config', {})
     title = 'Privacy – satoshistatues.com'
-    desc = 'What satoshistatues.com stores for the Satoshi Passport leaderboard and analytics, and how to have it deleted.'
+    desc = 'What satoshistatues.com stores for the Proof of Walk leaderboard and analytics, and how to have it deleted.'
     canonical = SITE + '/privacy/'
     out = head(title, desc, canonical, OG_IMAGE, 1200, 630, 'Satoshi statues world map', '')
     out += f"""  <main>
     <div class="crumbs"><a href="/">Map</a> › Privacy</div>
     <h1>Privacy</h1>
     <p class="sub">Short version: no accounts, no locations kept, IP addresses only as hashes for 7 days. If you choose to link X, we keep your X user ID and @handle.</p>
-    <h2>Satoshi Passport and leaderboard</h2>
+    <h2>Proof of Walk and leaderboard</h2>
     <ul class="src" style="font-size:.95rem;color:#e6edf3">
-      <li>Your passport cards are saved in your browser (localStorage).</li>
+      <li>Your Proof of Walk cards are saved in your browser (localStorage).</li>
       <li>When you check in, your browser sends your location, a <strong>random device ID</strong> (created in your browser, not linked to your name) and the statue to our leaderboard server. The server only uses the location to check that you are within 150 m. <strong>Coordinates are not stored.</strong> We keep the statue, the time and a rough distance band such as “under 50 m”.</li>
       <li>If you add a <strong>nickname</strong>, it is shown publicly on the leaderboard and in the recent check-ins feed.</li>
-      <li>The first time you use the leaderboard, cards already in your passport are added to it.</li>{pow_privacy_html(data)}
+      <li>The first time you use the leaderboard, cards already in your Proof of Walk are added to it.</li>{pow_privacy_html(data)}
       <li><strong>IP addresses</strong> are only used for rate limiting. They are stored as a salted, per-day hash and <strong>deleted after 7 days</strong>.</li>
       <li>The server runs on Cloudflare Workers with a Cloudflare D1 database.</li>
     </ul>
     <h2>Analytics</h2>
     <p class="note">We use <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a> for privacy-friendly page counts without cookies. A successful check-in also sends an anonymous “Check-in &lt;statue&gt;” event, without any location.</p>
 {fountain_privacy_html(data)}    <h2 id="deleting">Deleting your data</h2>
-    <p class="note">Email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a> with your leaderboard nickname (or the statue and rough time of your check-in) and we will delete your cards, nickname and your linked X account. Clearing your browser data removes your local passport and device ID.</p>
+    <p class="note">Email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a> with your leaderboard nickname (or the statue and rough time of your check-in) and we will delete your cards, nickname and your linked X account. Clearing your browser data removes your local Proof of Walk and device ID.</p>
     <p class="note">Our database host keeps rolling backups for up to 30 days. Data you delete, including an unlinked X account, can remain in a backup until it rolls off, and we don’t restore deleted data to the site.</p>
     <p class="note" style="margin-top:8px;font-size:.85rem;color:#8b949e">Last updated {PRIVACY_UPDATED}.</p>
     {footer(data)}
@@ -3329,7 +3357,7 @@ def og_image(s):
     d.rounded_rectangle((70, OG_H - 150, 70 + bw, OG_H - 108), radius=8, outline=col, width=3)
     d.text((86, OG_H - 129), st, font=fb(24), fill=col, anchor='lm')
     d.text((70, OG_H - 62), 'satoshistatues.com', font=fb(34), fill=(247, 147, 26), anchor='ls')
-    tag, tx = '· map, directions & Satoshi Passport', 70 + d.textlength('satoshistatues.com', font=fb(34)) + 18
+    tag, tx = '· map, directions & Proof of Walk', 70 + d.textlength('satoshistatues.com', font=fb(34)) + 18
     if tx + d.textlength(tag, font=fr(24)) <= 70 + text_w + 40:
         d.text((tx, OG_H - 64), tag, font=fr(24), fill=(139, 148, 158), anchor='ls')
     buf = io.BytesIO()
@@ -3950,7 +3978,7 @@ def passport_print_redirect_page():
   <script>location.replace("{PASSPORT_PRINT_TARGET}");</script>
 </head>
 <body>
-  <p>Your Satoshi Passport is now a set of Proof of Walk cards. <a href="{PASSPORT_PRINT_TARGET}">Go to Proof of Walk →</a></p>
+  <p>The old printable passport is now Proof of Walk: every check-in is a card. <a href="{PASSPORT_PRINT_TARGET}">Go to Proof of Walk →</a></p>
 </body>
 </html>
 '''
@@ -4159,7 +4187,7 @@ def test_statue_page(t, data):
   </header>
   <main class="tp">
     <h1>🧪 {e(t["name"])}</h1>
-    <p class="tp-note">Private test page for the giveaway. This isn’t a real statue: it isn’t on the map, and checking in here doesn’t add a card to your passport or appear on the leaderboard.</p>
+    <p class="tp-note">Private test page for the giveaway. This isn’t a real statue: it isn’t on the map, and checking in here doesn’t add a card to your Proof of Walk or appear on the leaderboard.</p>
     <div class="tp-ci" data-tp-checkin data-slug="{e(t["slug"])}">
       <button class="btn primary" type="button">📍 Check in at the test spot</button>
       <div class="checkin-msg" aria-live="polite" hidden></div>
@@ -4178,7 +4206,7 @@ def test_statue_page(t, data):
 # ---------- /passport/ → home page passport (redirect page) ----------
 # Nothing links to /passport/; it used to 404. GitHub Pages has no server redirects, so this is a meta refresh +
 # location.replace page. /#passport opens the passport modal on the home page (see openFromLocation in index.html).
-PASSPORT_TARGET = SITE + '/#passport'
+PASSPORT_TARGET = SITE + '/#proof-of-walk'
 
 
 def passport_redirect_page():
@@ -4187,14 +4215,14 @@ def passport_redirect_page():
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Satoshi Passport · Satoshi Statues</title>
+  <title>Proof of Walk · Satoshi Statues</title>
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="{SITE}/" />
   <meta http-equiv="refresh" content="0; url={PASSPORT_TARGET}" />
   <script>location.replace("{PASSPORT_TARGET}");</script>
 </head>
 <body>
-  <p>The Satoshi Passport is on the <a href="{PASSPORT_TARGET}">home page</a>.</p>
+  <p>Your Proof of Walk is on the <a href="{PASSPORT_TARGET}">home page</a>.</p>
 </body>
 </html>
 '''
@@ -4328,14 +4356,14 @@ def shop_page(data):
     body = (
         '  <main class="shop-main">\n'
         '    <h1>Shop</h1>\n'
-        '    <p class="sub">Proof of Walk merch, printed to order and shipped to you. The tee is bought here; a printed card is ordered from your passport.</p>\n'
+        '    <p class="sub">Proof of Walk merch, printed to order and shipped to you. The tee is bought here; a printed card is ordered from your Proof of Walk.</p>\n'
         '    <div id="banner"></div>\n'
         '    <div id="items"><p class="sub">Loading…</p></div>\n'
         '    <p class="fine">Questions about an order? Email <a href="mailto:' + SUPPORT_EMAIL + '">' + SUPPORT_EMAIL + '</a>. '
         'Payments are handled by Stripe. Your shipping address goes to our print partner to make and ship your order.</p>\n'
         '  </main>\n'
         f'  {footer(data)}\n'
-        '  <script src="/shop/shop.js?v=7"></script>\n'
+        '  <script src="/shop/shop.js?v=8"></script>\n'
     )
     return h + body + TAIL
 
