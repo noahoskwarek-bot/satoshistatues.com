@@ -861,7 +861,7 @@ a{color:#f7931a}
 .top .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;border-radius:6px;min-width:0}
 .top .brand:focus-visible{outline:2px solid #f7931a;outline-offset:3px}
 .brand-logo{display:block;height:44px;width:auto}
-.top .tagline{color:#8b949e;font-size:.85rem;padding-left:12px;border-left:1px solid #30363d;line-height:1.3}
+.top .tagline{color:#8b949e;font-size:.8rem;padding-left:12px;border-left:1px solid #30363d;line-height:1.3;max-width:15rem}
 .top nav{display:flex;gap:8px;flex-wrap:wrap}
 .top nav a{color:#e6edf3;text-decoration:none;border:1px solid #30363d;border-radius:6px;padding:8px 12px;font-size:.88rem;min-height:44px;display:inline-flex;align-items:center}
 .top nav a:hover{border-color:#f7931a;color:#f7931a}
@@ -954,7 +954,8 @@ NAV_CSS = (
     '.ss-nav-toggle[aria-expanded="true"] .ss-nav-toggle-bars::after{top:0;transform:rotate(-45deg)}'
     '.nav-shop[hidden]{display:none!important}'
     'body.ss-nav-open{overflow:hidden}'
-    '@media (max-width:1400px){.top .tagline,header .tagline{display:none}}'
+    '@media (max-width:1399px){.top .tagline,header .tagline{font-size:.72rem;max-width:9.5rem;padding-left:10px}}'
+    '@media (max-width:339px){.top .tagline,header .tagline{display:none}}'
     '@media (max-width:1199px){'
     '.top{padding:10px 12px;gap:8px}'
     '.ss-nav-primary{display:none}'
@@ -1008,19 +1009,18 @@ def header_html(extra_actions='', home=False):
         brand = (
             f'<div class="header-left">'
             f'<h1><a class="brand-link" href="/" title="Satoshi Nakamoto Statues: map home">{LOGO_IMG}</a></h1>'
-            f'<p class="tagline">Every Satoshi statue on Earth</p>'
+            f'<p class="tagline">Find every Satoshi statue on Earth</p>'
             f'</div>'
         )
         if not extra_actions:
             extra_actions = (
-                '<button class="passport-btn" id="passport-btn" type="button" onclick="openPassport()">👣 My Proof of Walk</button>'
                 '<span class="ss-desktop-action"><button class="reset-btn" type="button" onclick="resetMap()">Reset Map</button></span>'
                 '<span class="ss-desktop-action"><button class="tip-btn tip-primary tip-toggle" id="tip-toggle" type="button" aria-controls="tip-box" onclick="showTip()">₿ Tip</button></span>'
             )
     else:
         brand = (
             f'<a class="brand" href="/" title="Satoshi Nakamoto Statues: map home">{LOGO_IMG}'
-            f'<span class="tagline">Every Satoshi statue on Earth</span></a>'
+            f'<span class="tagline">Find every Satoshi statue on Earth</span></a>'
         )
     return (
         f'  <header class="top" data-ss-nav>\n'
@@ -4183,7 +4183,7 @@ def test_statue_page(t, data):
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/" title="Satoshi Nakamoto Statues: map home">{LOGO_IMG}<span class="tagline">Every Satoshi statue on Earth</span></a>
+    <a class="brand" href="/" title="Satoshi Nakamoto Statues: map home">{LOGO_IMG}<span class="tagline">Find every Satoshi statue on Earth</span></a>
   </header>
   <main class="tp">
     <h1>🧪 {e(t["name"])}</h1>
