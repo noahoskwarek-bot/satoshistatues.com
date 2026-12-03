@@ -126,3 +126,21 @@ Added 2026-11-26: **Tokyo Bitcoin Base 忘年会 — Sats & Cheers 2026** (Wed D
 - **The Sovereign Summit 2027** (Feb 4–7, 2027, Fontainebleau, Miami Beach; thesovereignsummit.com): NOT added. Re-checked on the official site on 2026-11-26: dates and venue are confirmed, but the event is still not Bitcoin-only. The site lists stage topics as Money (Bitcoin and stablecoins to global macro), AI, Energy, and Beyond (longevity, robotics, space, defense, education). EVENTS.md (Checked 2026-10-22): "The Sovereign Summit (Miami Beach, Feb 4–7, 2027): not Bitcoin-only (covers AI, energy and money)."
 
 No ended events were removed from events.json. Bitcoin Maribor Meetup #35 2026 (Thu Nov 26, 2026) is kept (end date is today; it drops next week). 21MEETUP | Noviembre 2026 and the Global Bitcoin Circular Economies Summit were already removed in earlier commits. Festival Bitcoin Beach El Zonte (Nov 21–22) was never in events.json.
+
+## Checked 2026-12-03 (weekly)
+
+Added 2026-12-03: **HUSZONEGY Bitcoin Meetup 2026** (Thu Dec 3, 2026, 18:00 Europe/Budapest, SideQuest Bar, Klauzál u. 26–28, Budapest; informal beginner-friendly meetup). Name, date, time and venue confirmed on the organizer-posted SideQuest Bar event page (https://side-quest.bar/events/2026-12-03/huszonyegy-bitcoin-meetup; Event JSON-LD startDate 2026-12-03T17:00Z, eventStatus EventScheduled; the Hungarian path /hu/events/… shows the same). Coordinates are the venue's geo pin on the same site (47.4989, 19.0653), about 3 km from the Budapest statue.
+
+Added 2026-12-03: **Bitcoin Beach Dinner 2026** (Fri Dec 4, 2026, 18:30–20:30 America/El_Salvador, LULO Pizza, El Zonte; free, hosted by Bitcoin Beach). Name, date, time and venue confirmed on the organizer-posted Satlantis page (https://www.satlantis.io/events/1003124/bitcoin-beach-dinner, "Dec 04 2026, 6:30 pm", EventScheduled) and Eventbrite page (https://www.eventbrite.com/e/bitcoin-beach-dinner-tickets-2005641278053, 2026-12-04T18:30–20:30 -06:00, EventScheduled). Coordinates are the Open Location Code centre of the plus code Satlantis lists for the venue (FHX6+773 → 13.49819, -89.43931), about 300 m from the El Zonte statue.
+
+Added 2026-12-03: **Bitcoin Running Day 2027 — Tokyo Social Run & Coffee** (Sun Jan 10, 2027, 09:45–12:00 JST, Tokyo Bitcoin Base, Shinjuku; hosted by The Japan Tech Community (Kei Fujikawa) with Tokyo Bitcoin Base). Name, date, time and venue confirmed on the organizer-posted Luma page (https://luma.com/bu112m52, eventStatus EventScheduled, public). Coordinates are the Luma venue pin (35.68895, 139.72860), the same Tokyo Bitcoin Base pin used for other TBB events.
+
+Added 2026-12-03: **Bitcoin Treasuries Conference 2027** (Tue Sep 28, 2027, 09:00–18:00 America/New_York, New York; organized by Bitcoin Treasuries, host Pete Rizzo). Date now shown on the organizer-posted Luma page (https://luma.com/btcnyc27, eventStatus EventScheduled); last week's skip (no date on the page) is resolved. The page names only "New York" as location (no venue yet), so the coordinates are the city-centre pin Luma gives (40.7128, -74.0060), about 1 km from the New York statue.
+
+Removed 2026-12-03 (ended): **Bitcoin Maribor Meetup #35 2026** (Nov 26), **Bitcoin Japan 2026** (Nov 27–28), **お月見座談会 2026** (Nov 28), **Anti-Fragile Bitcoin 2026** (Nov 29), **Bitcoin Ljubljana Meetup #48 2026** (Dec 2).
+
+Kept on the day of the run: **Bitcoin Self-Custody Workshop 2026** (Lugano, 17:30–19:00 Zurich = 11:30–13:00 ET) and **HUSZONEGY Bitcoin Meetup 2026** (18:00 Budapest = 12:00 ET); neither had ended at commit time. Both drop next week.
+
+- **Bitcoin Hanoi #23 (Dec 8)**: NOT added. The venue is still shared by DM only, with no public organizer-posted page (per the rule above).
+
+No corrections or date changes to events already listed.
