@@ -600,7 +600,7 @@
         "getting_there": "Tokyo Bitcoin Base lists its access as a 6-minute walk from Yotsuya Station, and a 9-minute walk from both Ichigaya Station and Akebonobashi Station. That's from the venue's website as archived in Nov 2025. The live site showed a maintenance notice on 2026-10-21.\n\nPer OpenStreetMap, the nearest Yotsuya Station entrance is about 320 m away, and Akebonobashi (Toei Subway, S03) about 640 m. Parking is unverified.",
         "exact_spot": "Outside Tokyo Bitcoin Base, 2-8 Yotsuya-Honshiocho, Shinjuku-ku, Tokyo 160-0003 (Forbes: the statue \"sits outside of Tokyo Bitcoin Base\"). Forbes describes the building as four stories on a relatively quiet block. Pin: 35.68897, 139.72854 (OpenStreetMap node for Tokyo Bitcoin Base).",
         "photo_tip": "It's a Satoshigallery design, so the figure is visible from the side and nearly disappears from the front. Take both angles. The exact best viewpoint at this site is unverified.\n\nGeneric tip (not from a source): it's a street-side spot, so go early or late to avoid passers-by in the frame.",
-        "hours_access": "The statue is outdoors outside the building. Opening hours for viewing it are unverified. Inside, the co-working space offers drop-ins on weekdays from 10:00 to 18:00 for ¥5,500 per day, with Lightning accepted, per the archived Nov 2025 site.",
+        "hours_access": "The statue is outdoors outside the building. Building tours run weekdays 10:00–18:00 only, but the Bitcoin logo and the Satoshi statue can be viewed every day of the year (Tokyo Bitcoin Base, 28 Apr 2025). Inside, the co-working space offers drop-ins on weekdays from 10:00 to 18:00 for ¥5,500 per day, with Lightning accepted, per the archived Nov 2025 site.",
         "nearby": [
           {
             "name": "Tokyo Bitcoin Base",
@@ -703,10 +703,10 @@
       "last_confirmed_source": "report",
       "last_confirmed_url": "https://www.forbes.com/sites/frankcorva/2025/09/08/bitcoin-finds-a-home-in-the-heart-of-tokyo/",
       "alert": null,
-      "access": "Outdoors outside Tokyo Bitcoin Base near Yotsuya Station. Viewing hours for the statue itself are unverified.",
+      "access": "Outdoors outside Tokyo Bitcoin Base near Yotsuya Station. Building tours run weekdays 10:00–18:00 only, but the Bitcoin logo and the Satoshi statue can be viewed every day of the year.",
       "accessSource": {
-        "label": "Forbes (8 Sep 2025)",
-        "url": "https://www.forbes.com/sites/frankcorva/2025/09/08/bitcoin-finds-a-home-in-the-heart-of-tokyo/"
+        "label": "Tokyo Bitcoin Base, 28 Apr 2025",
+        "url": "https://njump.me/nevent1qqsp8e8sd6qmjx3ffuw7gl45fz3ddxjt4ry7zuejmpz9r9l7wczpxjszyplhxvpp0nv9cfjdgkvc7pzrskxgeq7c0aqndpm8dm2r8wchvrhu2zq8fxf"
       },
       "backers": "Unveiled at Tokyo Bitcoin Base, opened by Fulgur Ventures. Who bought the statue has not been stated.",
       "backersSource": {
