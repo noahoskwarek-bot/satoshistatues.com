@@ -2,42 +2,6 @@
   "_comment": "Upcoming Bitcoin events shown on statue pages ('Upcoming Bitcoin events nearby'). Format: see EVENTS.md. Only add an event after confirming its dates on an official source: the organizer's own site or blog, their X account, or a ticketing page (Satlantis, Luma, Eventbrite, Meetup) the organizer posted. Never infer dates from past editions or from third-party listings the organizer did not post. Past events drop off automatically (build time + client-side check).",
   "events": [
     {
-      "name": "Timechain Tuesdays - Coffee & Bitcoin 2026",
-      "start_date": "2026-12-15",
-      "city": "Miami",
-      "country": "United States",
-      "lat": 25.80115,
-      "lng": -80.20223,
-      "url": "https://www.meetup.com/bitcoin-grove/events/pchxbvyjcqbtb/",
-      "statue": "miami-bull",
-      "source_url": "https://www.meetup.com/bitcoin-grove/events/pchxbvyjcqbtb/",
-      "verified": "2026-12-10"
-    },
-    {
-      "name": "Bitcoin Night: Fin de año en L'Aperó 2026",
-      "start_date": "2026-12-16",
-      "city": "Buenos Aires",
-      "country": "Argentina",
-      "lat": -34.55021,
-      "lng": -58.4579,
-      "url": "https://www.satlantis.io/events/1003111/fin-de-ano-en-lapero",
-      "statue": "buenos-aires",
-      "source_url": "https://www.satlantis.io/events/1003111/fin-de-ano-en-lapero",
-      "verified": "2026-12-10"
-    },
-    {
-      "name": "₿uilder Miami 2026",
-      "start_date": "2026-12-16",
-      "city": "Miami",
-      "country": "United States",
-      "lat": 25.80115,
-      "lng": -80.20223,
-      "url": "https://luma.com/u6lmr03g",
-      "statue": "miami-bull",
-      "source_url": "https://luma.com/u6lmr03g",
-      "verified": "2026-12-10"
-    },
-    {
       "name": "NYC PubKey Privacy Pop-up 2026",
       "start_date": "2026-12-18",
       "city": "New York",
@@ -62,16 +26,16 @@
       "verified": "2026-11-26"
     },
     {
-      "name": "HRF x PubKey: Bitcoin Adoption In Africa | PubKey NYC 2026",
-      "start_date": "2026-12-23",
-      "city": "New York",
-      "country": "United States",
-      "lat": 40.73222,
-      "lng": -74.00002,
-      "url": "https://luma.com/pubkey-h7ra",
-      "statue": "new-york",
-      "source_url": "https://luma.com/pubkey-h7ra",
-      "verified": "2026-12-10"
+      "name": "【世界のお金】ハイパーインフレ国アルゼンチンの生活をレポート。円安の日本はアルゼンチンになるのか⁉︎ビットコインは必要とされるのかLT会 2026",
+      "start_date": "2026-12-26",
+      "city": "Tokyo",
+      "country": "Japan",
+      "lat": 35.68895,
+      "lng": 139.7286,
+      "url": "https://luma.com/vkkhw7a6",
+      "statue": "tokyo",
+      "source_url": "https://luma.com/vkkhw7a6",
+      "verified": "2026-12-17"
     },
     {
       "name": "Satoshi Spritz Dicembre Napoli/Caserta 2026",
@@ -110,6 +74,18 @@
       "verified": "2026-11-05"
     },
     {
+      "name": "Bitcoin Dinner @ Sunny's Steakhouse 2027",
+      "start_date": "2027-01-28",
+      "city": "Miami",
+      "country": "United States",
+      "lat": 25.84289,
+      "lng": -80.19697,
+      "url": "https://luma.com/lr5p8hob",
+      "statue": "miami-bull",
+      "source_url": "https://luma.com/lr5p8hob",
+      "verified": "2026-12-17"
+    },
+    {
       "name": "Plan ₿ Forum El Salvador 2027",
       "start_date": "2027-01-29",
       "end_date": "2027-01-30",
@@ -133,6 +109,19 @@
       "statue": "tokyo",
       "source_url": "https://luma.com/meec9h0g",
       "verified": "2026-12-10"
+    },
+    {
+      "name": "AI x Bitcoin Investor Week 2027",
+      "start_date": "2027-02-22",
+      "end_date": "2027-02-26",
+      "city": "New York",
+      "country": "United States",
+      "lat": 40.74646,
+      "lng": -74.00944,
+      "url": "https://www.bitcoininvestorweek.com/",
+      "statue": "new-york",
+      "source_url": "https://www.bitcoininvestorweek.com/",
+      "verified": "2026-12-17"
     },
     {
       "name": "Bitcoin Österreich 2027",
